@@ -199,6 +199,7 @@ html{scroll-behavior:smooth}
 </nav>
 
 <main>
+<span id="projects"></span><span id="register"></span><span id="github"></span><span id="rules"></span>
 <div class="wrap">
 
 <!-- ============ PROJECTS CATALOGUE ============ -->
@@ -868,7 +869,7 @@ const tagsHtml = t => '<div class="tags">'+t.map(k=>'<span class="tag">'+esc(T[k
 
 /* catalogue */
 const grid = document.getElementById("grid");
-grid.innerHTML = P.map((p,i)=>`<a class="card" href="#p-${pad(i+1)}" data-s="${esc((p.t+" "+p.f+" "+p.tags.map(k=>T[k]).join(" ")).toLowerCase())}">
+grid.innerHTML = P.map((p,i)=>`<a class="card" href='#p-${pad(i+1)}' data-s="${esc((p.t+" "+p.f+" "+p.tags.map(k=>T[k]).join(" ")).toLowerCase())}">
   <span class="num">P${pad(i+1)}${TAKEN[pad(i+1)]?' <span class="taken">Taken · '+esc(TAKEN[pad(i+1)])+'</span>':' <span class="open">Available</span>'}</span><h3>${esc(p.t)}</h3><p>${esc(p.f)}</p>${tagsHtml(p.tags)}</a>`).join("");
 const q = document.getElementById("q");
 q.addEventListener("input",()=>{
@@ -904,9 +905,9 @@ function renderProject(idx){
   const prev = idx>0?`#p-${pad(idx)}`:"", next = idx<P.length-1?`#p-${pad(idx+2)}`:"";
   v.innerHTML = `
   <div class="crumbs"><a href="#projects">← All projects</a>
-    <div class="pager"><a class="btn" href="${prev||"#projects"}" ${prev?"":'aria-disabled="true"'}>← P${pad(idx)}</a><a class="btn" href="${next||"#projects"}" ${next?"":'aria-disabled="true"'}>P${pad(idx+2)} →</a></div></div>
+    <div class="pager"><a class="btn" href='${prev||"#projects"}' ${prev?"":'aria-disabled="true"'}>← P${pad(idx)}</a><a class="btn" href='${next||"#projects"}' ${next?"":'aria-disabled="true"'}>P${pad(idx+2)} →</a></div></div>
   <div class="doc">
-    <nav class="toc" aria-label="Handout sections">${SECS.map((s,i)=>`<a href="#p-${id}" data-jump="s${i+1}"><span>${pad(i+1)}</span>${s}</a>`).join("")}</nav>
+    <nav class="toc" aria-label="Handout sections">${SECS.map((s,i)=>`<a href='#p-${id}' data-jump="s${i+1}"><span>${pad(i+1)}</span>${s}</a>`).join("")}</nav>
     <article class="sheet">
       ${sec(0,`<div class="titleblock"><span class="eyebrow">Project P${id}</span><h2>${esc(p.t)}</h2>
         <div class="meta"><span>${TAKEN[id]?'<span class="taken">Taken · '+esc(TAKEN[id])+'</span>':'<span class="open">Available</span>'}</span><span>Group project, 3–4 students</span><span>Java 17+</span><span>Due 30 Dec 2026</span></div></div>
@@ -947,12 +948,12 @@ document.getElementById("view-rules").innerHTML = `
 const EMBED_URL = FORM_URL + (FORM_URL.includes("?") ? "&" : "?") + "embedded=true";
 document.getElementById("reg-cta").innerHTML = FORM_URL.startsWith("https://")
   ? `<div class="formbox"><iframe src="${esc(EMBED_URL)}" title="Team registration form" loading="lazy">Loading…</iframe></div>
-     <p class="note">Form not showing? <a href="${esc(FORM_URL)}" target="_blank" rel="noopener">Open it in a new tab ↗</a></p>`
+     <p class="note">Form not showing? <a href='${esc(FORM_URL)}' target="_blank" rel="noopener">Open it in a new tab ↗</a></p>`
   : `<div class="callout warn"><b>Registration opens soon.</b> The form link will appear here. Gather the details below in the meantime.</div>`;
 const takenIds = Object.keys(TAKEN).sort();
 document.getElementById("taken-list").innerHTML = takenIds.length
   ? '<div class="tbl"><table><thead><tr><th>Project</th><th>Team</th></tr></thead><tbody>'+
-    takenIds.map(k=>`<tr><td><a href="#p-${k}">P${k} · ${esc(P[parseInt(k,10)-1]?.t||"")}</a></td><td>${esc(TAKEN[k])}</td></tr>`).join("")+'</tbody></table></div>'
+    takenIds.map(k=>`<tr><td><a href='#p-${k}'>P${k} · ${esc(P[parseInt(k,10)-1]?.t||"")}</a></td><td>${esc(TAKEN[k])}</td></tr>`).join("")+'</tbody></table></div>'
   : '<p class="empty">None yet. All 24 projects are available.</p>';
 
 /* copy buttons */
