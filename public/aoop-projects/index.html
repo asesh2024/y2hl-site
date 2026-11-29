@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="AOOP team projects: 24 Java project handouts and a GitHub collaboration guide.">
+<title>AOOP Project Handbook 2026–27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky tab bar over three views (Projects catalogue → project handout, GitHub guide, Common rules); cool blue-grey neutrals, cobalt accent, branch-green for "merged" states */
+:root{
+  --bg:#F5F7FA; --surface:#FFFFFF; --sunken:#EBEFF5; --line:#D6DDE8;
+  --fg:#18202E; --muted:#566275; --accent:#2747C4; --accent-soft:#E3E9FB;
+  --green:#18794E; --green-soft:#DDF3E7; --amber:#9A5B00; --amber-soft:#FCEFD9;
+  --code-bg:#121826; --code-fg:#E4E9F2; --code-dim:#8A96AB;
+  --f-display:"Space Grotesk",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F141C; --surface:#161D28; --sunken:#1C2532; --line:#2A3546;
+  --fg:#E6EBF3; --muted:#9AA6B8; --accent:#8EA6FF; --accent-soft:#1F2A4A;
+  --green:#5BD39A; --green-soft:#14301F; --amber:#F2B45A; --amber-soft:#33260F;
+  --code-bg:#0A0E15; --code-fg:#E4E9F2; --code-dim:#7D89A0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F141C; --surface:#161D28; --sunken:#1C2532; --line:#2A3546;
+  --fg:#E6EBF3; --muted:#9AA6B8; --accent:#8EA6FF; --accent-soft:#1F2A4A;
+  --green:#5BD39A; --green-soft:#14301F; --amber:#F2B45A; --amber-soft:#33260F;
+  --code-bg:#0A0E15; --code-fg:#E4E9F2; --code-dim:#7D89A0; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* header */
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{padding-block:28px 22px;display:grid;gap:14px}
+.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header h1{font-size:clamp(28px,4.5vw,42px);font-weight:700;letter-spacing:-.01em}
+header .lede{max-width:68ch;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--muted)}
+.facts b{color:var(--fg);font-weight:600}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;padding:12px 14px;text-decoration:none;color:var(--muted);font-weight:500;border-bottom:2px solid transparent}
+nav.tabs a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--accent)}
+nav.tabs a:hover{color:var(--fg)}
+
+main .wrap{padding-block:28px 64px}
+.view{display:grid;gap:28px}
+
+/* catalogue */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.toolbar h2{font-size:24px}
+.search{flex:1 1 260px;max-width:360px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:s}
+.steps li{list-style:none;background:var(--sunken);border-radius:10px;padding:14px 16px;font-size:14.5px;color:var(--muted)}
+.steps li b{display:block;color:var(--fg);font-family:var(--f-display);font-size:15px;margin-bottom:2px}
+.steps li b::before{counter-increment:s;content:counter(s) ". ";color:var(--accent)}
+.steps{padding:0;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card .num{font:600 12px/1 var(--f-mono);color:var(--accent)}
+.card h3{font-size:17px;font-weight:600}
+.card p{font-size:14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:500 11.5px/1 var(--f-mono);padding:5px 7px;border-radius:5px;background:var(--accent-soft);color:var(--accent)}
+.empty{color:var(--muted)}
+.taken,.open{font:600 11px/1 var(--f-mono);padding:3px 6px;border-radius:4px;margin-left:6px;letter-spacing:.02em}
+.taken{background:var(--amber-soft);color:var(--amber)}
+.open{background:var(--green-soft);color:var(--green)}
+.meta .taken,.meta .open{margin-left:0}
+.formbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.formbox iframe{display:block;width:100%;height:1700px;border:0;background:#fff}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);padding:10px 16px;font-size:15px}
+.btn.primary:hover{color:var(--surface);opacity:.92}
+
+/* handout */
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:14px}
+.crumbs a{text-decoration:none}
+.pager{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--fg);text-decoration:none;font:500 14px var(--f-body);cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.doc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);display:grid;gap:2px;font-size:14px}
+.toc a{color:var(--muted);text-decoration:none;padding:5px 8px;border-radius:6px}
+.toc a:hover{background:var(--sunken);color:var(--fg)}
+.toc span{font-family:var(--f-mono);font-size:12px;color:var(--accent);margin-right:6px}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,4vw,40px);display:grid;gap:34px;min-width:0}
+.sheet > section{display:grid;gap:12px;scroll-margin-top:72px;min-width:0}
+.sec-h{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sec-h .n{font:600 13px var(--f-mono);color:var(--accent)}
+.sec-h h3{font-size:19px;font-weight:600}
+.titleblock h2{font-size:clamp(24px,3.6vw,34px)}
+.titleblock .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-top:8px}
+.sheet ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.sheet h4{font-size:15px;font-weight:600;color:var(--fg)}
+.sub{display:grid;gap:8px}
+.note{font-size:14px;color:var(--muted)}
+.callout{background:var(--sunken);border-radius:8px;padding:12px 14px;font-size:14.5px}
+.callout b{font-family:var(--f-display)}
+.callout.demo{background:var(--green-soft)}
+.callout.warn{background:var(--amber-soft)}
+.entities{display:flex;flex-wrap:wrap;gap:6px}
+.entities code{font:500 13px var(--f-mono);padding:4px 8px;border:1px dashed var(--line);border-radius:5px;background:var(--bg)}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.twocol > div{min-width:0}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--sunken);font-weight:600;font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:600;background:var(--sunken)}
+.date{font:600 13.5px var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* git guide */
+.guide{display:grid;gap:36px;max-width:860px}
+.guide > section{display:grid;gap:14px;scroll-margin-top:72px}
+.guide h2{font-size:24px}
+.guide h3{font-size:18px;font-weight:600}
+.guide p,.guide li{max-width:70ch}
+.guide ol,.guide ul{margin:0;padding-left:22px;display:grid;gap:8px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:8px;align-content:start}
+.role h3{font-size:16px}
+.role ul{font-size:14.5px}
+.cmd{position:relative;background:var(--code-bg);color:var(--code-fg);border-radius:8px;min-width:0}
+.cmd pre{margin:0;padding:14px 16px;padding-right:76px;overflow-x:auto;font:14px/1.65 var(--f-mono)}
+.cmd .c{color:var(--code-dim)}
+.cmd button{position:absolute;top:8px;right:8px;font:500 12px var(--f-body);padding:5px 9px;border-radius:5px;border:1px solid #3A4660;background:#1C2436;color:#C9D3E6;cursor:pointer}
+.cmd button:hover{background:#26314A}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px}
+.step .k{width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:600 14px var(--f-mono)}
+.step > div{display:grid;gap:10px;min-width:0}
+.step h3{font-size:17px;padding-top:3px}
+.flow svg{width:100%;height:auto;display:block}
+.flow{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
+.flow .ln-main{stroke:var(--accent);stroke-width:4;fill:none}
+.flow .ln-a{stroke:var(--green);stroke-width:3;fill:none}
+.flow .ln-b{stroke:var(--amber);stroke-width:3;fill:none}
+.flow .dot-main{fill:var(--accent)}
+.flow .dot-a{fill:var(--green)}
+.flow .dot-b{fill:var(--amber)}
+.flow text{fill:var(--fg);font:500 12px var(--f-mono)}
+.flow text.dim{fill:var(--muted);font-size:11px}
+.tree{background:var(--sunken);border-radius:8px;padding:14px 16px;overflow-x:auto;font:13.5px/1.7 var(--f-mono);margin:0}
+.checklist{list-style:none;padding:0 !important}
+.checklist li{display:flex;gap:10px;align-items:flex-start}
+.checklist input{margin-top:5px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.conflict{background:var(--code-bg);color:var(--code-fg);border-radius:8px;padding:14px 16px;font:13.5px/1.6 var(--f-mono);overflow-x:auto;margin:0}
+.conflict .m{color:#F2B45A}
+kbd,.inline{font:500 13.5px var(--f-mono);background:var(--sunken);padding:1px 6px;border-radius:4px}
+
+@media (max-width:820px){
+  .doc{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static;display:flex;flex-wrap:wrap;gap:4px}
+  .toc a{background:var(--sunken)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="eyebrow">Advanced Object-Oriented Programming · 2026–27</span>
+    <h1>AOOP Team Project Handbook</h1>
+    <p class="lede">Pick one of 24 Java projects, build it as a team, and submit everything through your team lead's GitHub repository. Each project page is a full handout: objectives, requirements, deliverables, marks and dates. No code is given; designing the classes is part of the work.</p>
+    <div class="facts">
+      <span><b>24</b> projects</span>
+      <span>Teams of <b>3–4</b></span>
+      <span>Language <b>Java 17+</b></span>
+      <span>Final submission <b>30 Dec 2026</b></span>
+      <span>Presentations <b>5 Jan 2027</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#projects" data-tab="projects">Projects</a>
+    <a href="#register" data-tab="register">Register team</a>
+    <a href="#github" data-tab="github">GitHub guide</a>
+    <a href="#rules" data-tab="rules">Rules, marks &amp; dates</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- ============ PROJECTS CATALOGUE ============ -->
+<div class="view" id="view-projects">
+  <ol class="steps">
+    <li><b>Form a team</b>3 or 4 students. Choose one team lead who owns the GitHub repository.</li>
+    <li><b>Choose a project</b>Read the handouts below. The team lead registers the team and its choice in the Register team tab. Each project goes to one team only.</li>
+    <li><b>Set up GitHub</b>The lead creates the repo and adds teammates. Follow the GitHub guide tab.</li>
+    <li><b>Build and submit</b>Work on branches, merge through pull requests, and tag the final version by 30 Dec.</li>
+  </ol>
+  <div class="toolbar">
+    <h2>Choose a project</h2>
+    <input class="search" id="q" type="search" placeholder="Search titles, features or concepts" aria-label="Search projects">
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No project matches that search.</p>
+</div>
+
+<!-- ============ PROJECT HANDOUT ============ -->
+<div class="view" id="view-project" hidden></div>
+
+<!-- ============ GITHUB GUIDE ============ -->
+<div class="view" id="view-github" hidden>
+<div class="guide">
+
+<section>
+  <span class="eyebrow">For every team member</span>
+  <h2>Working together on GitHub</h2>
+  <p>Your team keeps one repository on the team lead's GitHub account. Nobody emails code or shares a pen drive. Everyone works on their own branch, and changes reach <span class="inline">main</span> only through a pull request that a teammate has reviewed. Your commit history is part of your marks, because it shows who built what.</p>
+</section>
+
+<section>
+  <h2>Who does what</h2>
+  <div class="roles">
+    <div class="role">
+      <h3>Team lead</h3>
+      <ul>
+        <li>Creates the repository and adds teammates as collaborators.</li>
+        <li>Adds the instructor (<span class="inline">asesh2024</span>) as a collaborator.</li>
+        <li>Turns on the rule that <span class="inline">main</span> only changes through pull requests.</li>
+        <li>Reviews and merges pull requests, and resolves conflicts with the author.</li>
+        <li>Creates the <span class="inline">v1.0</span> tag and submits the repository link.</li>
+        <li>Also writes code like everyone else.</li>
+      </ul>
+    </div>
+    <div class="role">
+      <h3>Team members</h3>
+      <ul>
+        <li>Accept the collaborator invitation from email or GitHub notifications.</li>
+        <li>Clone the repository once.</li>
+        <li>Make a new branch for every feature or fix.</li>
+        <li>Commit small, working changes with clear messages.</li>
+        <li>Open a pull request and review at least one teammate's pull request each week.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How a feature reaches main</h2>
+  <div class="flow" aria-label="Diagram: two feature branches leave main, get commits, and merge back through pull requests">
+    <svg viewBox="0 0 720 170" role="img">
+      <title>Branch and pull request flow</title>
+      <path class="ln-main" d="M20 40 H700"/>
+      <path class="ln-a" d="M90 40 C120 40 120 100 150 100 H330 C360 100 360 40 390 40"/>
+      <path class="ln-b" d="M230 40 C260 40 260 145 290 145 H530 C560 145 560 40 590 40"/>
+      <circle class="dot-main" cx="40" cy="40" r="7"/>
+      <circle class="dot-main" cx="90" cy="40" r="7"/>
+      <circle class="dot-main" cx="230" cy="40" r="7"/>
+      <circle class="dot-main" cx="390" cy="40" r="9"/>
+      <circle class="dot-main" cx="590" cy="40" r="9"/>
+      <circle class="dot-main" cx="680" cy="40" r="7"/>
+      <circle class="dot-a" cx="180" cy="100" r="6"/><circle class="dot-a" cx="240" cy="100" r="6"/><circle class="dot-a" cx="300" cy="100" r="6"/>
+      <circle class="dot-b" cx="330" cy="145" r="6"/><circle class="dot-b" cx="410" cy="145" r="6"/><circle class="dot-b" cx="490" cy="145" r="6"/>
+      <text x="20" y="22">main</text>
+      <text x="374" y="22">PR #1 merged</text>
+      <text x="574" y="22">PR #2 merged</text>
+      <text x="650" y="22">v1.0</text>
+      <text x="160" y="86">feature/booking (Asha)</text>
+      <text x="320" y="131">feature/fee-calculator (Ravi)</text>
+      <text class="dim" x="160" y="122">3 commits</text>
+      <text class="dim" x="540" y="166">reviewed by a teammate before merge</text>
+    </svg>
+  </div>
+  <p class="note">Names are examples. Each branch holds one feature, lives for a few days, and is deleted after its pull request is merged.</p>
+</section>
+
+<section>
+  <h2>One-time setup</h2>
+
+  <div class="step"><span class="k">1</span><div>
+    <h3>Everyone: create an account and install Git</h3>
+    <p>Sign up at <a href="https://github.com" target="_blank" rel="noopener">github.com</a> with a username you are happy to show in a CV. Install Git from <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">git-scm.com</a>; on Windows keep the default options. Then open a terminal (Git Bash, PowerShell or the terminal in your IDE) and tell Git who you are. Use the same email as your GitHub account, or your commits won't be linked to you.</p>
+    <div class="cmd"><pre><span class="c"># check the install</span>
+git --version
+
+<span class="c"># your identity, set once per computer</span>
+git config --global user.name "Your Full Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main</pre></div>
+  </div></div>
+
+  <div class="step"><span class="k">2</span><div>
+    <h3>Team lead: create the repository</h3>
+    <ol>
+      <li>On GitHub, click <b>New repository</b>.</li>
+      <li>Name it <span class="inline">aoop-p07-teamname</span>, using your project number and team name.</li>
+      <li>Choose <b>Private</b>, tick <b>Add a README file</b>, and choose <b>Java</b> under <b>.gitignore template</b>.</li>
+      <li>Click <b>Create repository</b>.</li>
+    </ol>
+  </div></div>
+
+  <div class="step"><span class="k">3</span><div>
+    <h3>Team lead: add collaborators and protect main</h3>
+    <ol>
+      <li>Go to <b>Settings → Collaborators → Add people</b>. Add each teammate's username and the instructor's GitHub username, <span class="inline">asesh2024</span>.</li>
+      <li>Teammates must click <b>Accept invitation</b> in the email from GitHub. Until they do, their pushes fail with a 403 error.</li>
+      <li>Go to <b>Settings → Branches → Add branch ruleset</b> (or <b>Add rule</b>) for <span class="inline">main</span>. Turn on <b>Require a pull request before merging</b> with 1 approval.</li>
+    </ol>
+    <div class="callout warn"><b>Branch protection on private repos.</b> Free personal accounts may not enforce this rule on private repositories. If GitHub won't save it, the team agrees to the rule anyway: nobody pushes straight to <span class="inline">main</span>.</div>
+  </div></div>
+
+  <div class="step"><span class="k">4</span><div>
+    <h3>Everyone: clone the repository</h3>
+    <p>Copy the HTTPS address from the green <b>Code</b> button. The first time you push, a browser window asks you to sign in to GitHub; that is Git Credential Manager and it remembers you after that.</p>
+    <div class="cmd"><pre>git clone https://github.com/lead-username/aoop-p07-teamname.git
+cd aoop-p07-teamname</pre></div>
+    <p class="note">Open this folder as the project in IntelliJ IDEA, Eclipse or VS Code. Don't copy it elsewhere.</p>
+  </div></div>
+
+  <div class="step"><span class="k">5</span><div>
+    <h3>Team lead: split the work with Issues</h3>
+    <p>Open the <b>Issues</b> tab and create one issue per feature from the handout's mandatory requirements, such as "Issue and return books". Assign each issue to a member. When a pull request finishes an issue, write <span class="inline">Closes #4</span> in its description and GitHub closes the issue on merge.</p>
+  </div></div>
+</section>
+
+<section>
+  <h2>The daily workflow</h2>
+  <p>Repeat this loop for every feature. Each step is a command you type in the project folder.</p>
+
+  <div class="step"><span class="k">1</span><div>
+    <h3>Start from the latest main</h3>
+    <div class="cmd"><pre>git switch main
+git pull</pre></div>
+  </div></div>
+
+  <div class="step"><span class="k">2</span><div>
+    <h3>Create a branch for one feature</h3>
+    <div class="cmd"><pre>git switch -c feature/issue-book</pre></div>
+    <p class="note">Branch names: <span class="inline">feature/…</span> for new work, <span class="inline">fix/…</span> for bugs, <span class="inline">docs/…</span> for the report and README.</p>
+  </div></div>
+
+  <div class="step"><span class="k">3</span><div>
+    <h3>Work, then commit small steps</h3>
+    <div class="cmd"><pre><span class="c"># what changed?</span>
+git status
+git diff
+
+<span class="c"># stage the files you mean to commit</span>
+git add src/library/Loan.java src/library/LibraryService.java
+
+<span class="c"># record the change with a clear message</span>
+git commit -m "Add issue-book flow with borrowing limit check"</pre></div>
+    <p class="note">Commit whenever something small works. Five commits of 30 lines are better than one commit of 500. Avoid <span class="inline">git add .</span> until you have checked <span class="inline">git status</span>.</p>
+  </div></div>
+
+  <div class="step"><span class="k">4</span><div>
+    <h3>Push the branch to GitHub</h3>
+    <div class="cmd"><pre><span class="c"># first push of a new branch</span>
+git push -u origin feature/issue-book
+
+<span class="c"># later pushes on the same branch</span>
+git push</pre></div>
+  </div></div>
+
+  <div class="step"><span class="k">5</span><div>
+    <h3>Open a pull request</h3>
+    <ol>
+      <li>On GitHub, click <b>Compare &amp; pull request</b> on the yellow banner.</li>
+      <li>Base: <span class="inline">main</span>. Compare: your branch.</li>
+      <li>Write what you changed, how you tested it, and <span class="inline">Closes #4</span>.</li>
+      <li>Under <b>Reviewers</b>, pick a teammate.</li>
+    </ol>
+  </div></div>
+
+  <div class="step"><span class="k">6</span><div>
+    <h3>Review, then merge</h3>
+    <p>The reviewer opens <b>Files changed</b>, leaves comments on specific lines, and chooses <b>Approve</b> or <b>Request changes</b>. The author fixes comments with more commits on the same branch; the pull request updates by itself. When approved, the lead clicks <b>Merge pull request</b>, then <b>Delete branch</b>.</p>
+  </div></div>
+
+  <div class="step"><span class="k">7</span><div>
+    <h3>Clean up your computer</h3>
+    <div class="cmd"><pre>git switch main
+git pull
+git branch -d feature/issue-book</pre></div>
+  </div></div>
+</section>
+
+<section>
+  <h2>Keeping your branch up to date</h2>
+  <p>If a teammate merges into <span class="inline">main</span> while you are still working, bring their changes into your branch before you open your pull request. This is where most conflicts get found, on your computer instead of on GitHub.</p>
+  <div class="cmd"><pre><span class="c"># on your feature branch</span>
+git fetch origin
+git merge origin/main
+<span class="c"># fix any conflicts, run the program, then</span>
+git push</pre></div>
+</section>
+
+<section>
+  <h2>Fixing a merge conflict</h2>
+  <p>A conflict happens when two people changed the same lines. Git stops and marks the file like this:</p>
+<pre class="conflict"><span class="m">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>
+private static final int MAX_BOOKS_STUDENT = 3;
+<span class="m">=======</span>
+private static final int MAX_BOOKS_STUDENT = 4;
+<span class="m">&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main</span></pre>
+  <ol>
+    <li>Run <span class="inline">git status</span> to see which files are in conflict.</li>
+    <li>Open each file. The part above <span class="inline">=======</span> is yours; the part below came from <span class="inline">main</span>. Talk to the teammate if you aren't sure which is right.</li>
+    <li>Edit the file to the correct final version and delete all three marker lines.</li>
+    <li>Compile and run the program.</li>
+    <li>Finish the merge:</li>
+  </ol>
+  <div class="cmd"><pre>git add src/library/LibraryService.java
+git commit -m "Merge main into feature/issue-book and resolve limit conflict"
+git push</pre></div>
+  <p class="note">To give up and go back to how things were before the merge: <span class="inline">git merge --abort</span>.</p>
+</section>
+
+<section>
+  <h2>Writing good commit messages</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Avoid</th><th>Write instead</th></tr></thead>
+    <tbody>
+      <tr><td>update</td><td>Add overdue fine calculation to Loan</td></tr>
+      <tr><td>fixed bug</td><td>Fix crash when returning a book that was never issued</td></tr>
+      <tr><td>final final 2</td><td>Add project report and slides to docs</td></tr>
+      <tr><td>changes</td><td>Move file saving into a separate repository class</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Start with a verb, say what the change does, keep the first line under about 70 characters.</p>
+</section>
+
+<section>
+  <h2>Undoing mistakes</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Situation</th><th>Command</th></tr></thead>
+    <tbody>
+      <tr><td>Throw away unsaved edits to one file</td><td><span class="inline">git restore Book.java</span></td></tr>
+      <tr><td>Unstage a file you added by mistake</td><td><span class="inline">git restore --staged Book.java</span></td></tr>
+      <tr><td>Fix the last commit message (not yet pushed)</td><td><span class="inline">git commit --amend -m "Better message"</span></td></tr>
+      <tr><td>Undo a commit that is already pushed</td><td><span class="inline">git revert a1b2c3d</span></td></tr>
+      <tr><td>See history as a graph</td><td><span class="inline">git log --oneline --graph --all</span></td></tr>
+      <tr><td>Park unfinished work to switch branches</td><td><span class="inline">git stash</span>, later <span class="inline">git stash pop</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn"><b>Never use</b> <span class="inline">git push --force</span> on <span class="inline">main</span> or on a branch someone else is using. It deletes your teammates' work on GitHub.</div>
+</section>
+
+<section>
+  <h2>Repository layout</h2>
+  <p>Every team uses this layout so instructors can find things quickly.</p>
+<pre class="tree">aoop-p07-teamname/
+├── README.md          team, project title, how to compile and run, demo video link
+├── .gitignore         Java template: *.class, out/, target/, .idea/, *.iml
+├── src/               all Java source files, in packages
+├── data/              sample input files the program reads at start
+├── docs/
+│   ├── report.pdf     project report (see report format)
+│   ├── slides.pdf     presentation slides
+│   └── uml.png        class diagram
+└── test/              JUnit tests, if you write them</pre>
+  <p class="note">Never commit compiled <span class="inline">.class</span> files, IDE folders, zip files of the project, or passwords.</p>
+</section>
+
+<section>
+  <h2>Final submission with a tag</h2>
+  <p>When everything is merged into <span class="inline">main</span> on or before 30 Dec 2026, the team lead marks that exact version. Instructors evaluate the commit the tag points to.</p>
+  <div class="cmd"><pre>git switch main
+git pull
+git tag -a v1.0 -m "Final submission"
+git push origin v1.0</pre></div>
+  <p>Then the lead submits the repository link in the way your instructor announces. Check on GitHub that the tag appears under <b>Releases → Tags</b>.</p>
+</section>
+
+<section>
+  <h2>Command cheat sheet</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><span class="inline">git clone &lt;url&gt;</span></td><td>Download the repository the first time</td></tr>
+      <tr><td><span class="inline">git status</span></td><td>Show changed, staged and untracked files</td></tr>
+      <tr><td><span class="inline">git pull</span></td><td>Get the latest commits for the current branch</td></tr>
+      <tr><td><span class="inline">git switch -c &lt;name&gt;</span></td><td>Create a branch and move to it</td></tr>
+      <tr><td><span class="inline">git switch &lt;name&gt;</span></td><td>Move to an existing branch</td></tr>
+      <tr><td><span class="inline">git branch</span></td><td>List local branches; * marks the current one</td></tr>
+      <tr><td><span class="inline">git add &lt;file&gt;</span></td><td>Stage a file for the next commit</td></tr>
+      <tr><td><span class="inline">git commit -m "…"</span></td><td>Save staged changes as a commit</td></tr>
+      <tr><td><span class="inline">git push -u origin &lt;branch&gt;</span></td><td>Upload a new branch to GitHub</td></tr>
+      <tr><td><span class="inline">git fetch origin</span></td><td>Download others' commits without changing your files</td></tr>
+      <tr><td><span class="inline">git merge origin/main</span></td><td>Bring main's latest changes into your branch</td></tr>
+      <tr><td><span class="inline">git log --oneline</span></td><td>Short list of commits</td></tr>
+      <tr><td><span class="inline">git diff</span></td><td>Show line-by-line changes not yet staged</td></tr>
+      <tr><td><span class="inline">git shortlog -sn</span></td><td>Count commits per author</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>When something goes wrong</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Message</th><th>Cause and fix</th></tr></thead>
+    <tbody>
+      <tr><td><span class="inline">Permission denied</span> or <span class="inline">403</span></td><td>You haven't accepted the collaborator invitation, or you signed in with a different account. Accept the invite and try again.</td></tr>
+      <tr><td><span class="inline">! [rejected] … (fetch first)</span></td><td>GitHub has commits you don't. Run <span class="inline">git pull</span>, fix any conflicts, then push.</td></tr>
+      <tr><td><span class="inline">not a git repository</span></td><td>Your terminal is in the wrong folder. <span class="inline">cd</span> into the cloned folder.</td></tr>
+      <tr><td><span class="inline">Your branch is ahead of 'origin/…'</span></td><td>You have commits that aren't on GitHub yet. Run <span class="inline">git push</span>.</td></tr>
+      <tr><td>Commits show a grey avatar on GitHub</td><td>Your <span class="inline">user.email</span> doesn't match your GitHub account. Fix it with <span class="inline">git config --global user.email</span>.</td></tr>
+      <tr><td><span class="inline">You are in 'detached HEAD' state</span></td><td>You checked out a commit, not a branch. Run <span class="inline">git switch main</span>.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Submission checklist</h2>
+  <p class="note">Tick these off as a team before you tag v1.0. Ticks are saved only in this browser.</p>
+  <ul class="checklist" id="checklist">
+    <li><input type="checkbox" id="ck1"><label for="ck1">Repository is named <span class="inline">aoop-pNN-teamname</span> and the instructor (<span class="inline">asesh2024</span>) is a collaborator.</label></li>
+    <li><input type="checkbox" id="ck2"><label for="ck2">Every member has merged at least one pull request and has commits under their own name.</label></li>
+    <li><input type="checkbox" id="ck3"><label for="ck3">All mandatory requirements from the handout work on a fresh clone.</label></li>
+    <li><input type="checkbox" id="ck4"><label for="ck4">README says how to compile and run, lists members, and links the demo video if you made one.</label></li>
+    <li><input type="checkbox" id="ck5"><label for="ck5"><span class="inline">docs/</span> holds report.pdf, slides.pdf and the UML class diagram.</label></li>
+    <li><input type="checkbox" id="ck6"><label for="ck6">No <span class="inline">.class</span> files, IDE folders or zip files are committed.</label></li>
+    <li><input type="checkbox" id="ck7"><label for="ck7">Tag <span class="inline">v1.0</span> is pushed and visible on GitHub before 30 Dec 2026, 23:59.</label></li>
+    <li><input type="checkbox" id="ck8"><label for="ck8">The lead has submitted the repository link.</label></li>
+  </ul>
+</section>
+
+</div>
+</div>
+
+<!-- ============ REGISTER ============ -->
+<div class="view" id="view-register" hidden>
+<div class="guide">
+  <section>
+    <span class="eyebrow">Team lead only · one form per team</span>
+    <h2>Register your team</h2>
+    <p>The team lead fills in one registration form for the whole team, after agreeing the project with the other members. Projects are allocated first come, first served by the time the form is submitted, so give a second choice in case your first is already taken.</p>
+    <div id="reg-cta"></div>
+  </section>
+  <section>
+    <h3>Have this ready before you open the form</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>For</th><th>Details asked</th></tr></thead>
+      <tbody>
+        <tr><td><b>Team</b></td><td>Team name, first-choice project, second-choice project</td></tr>
+        <tr><td><b>Team lead</b></td><td>Full name, student ID, college email, GitHub username</td></tr>
+        <tr><td><b>Members 2 and 3</b></td><td>Full name, student ID, GitHub username</td></tr>
+        <tr><td><b>Member 4 (optional)</b></td><td>Full name, student ID, GitHub username</td></tr>
+        <tr><td><b>Repository</b></td><td>GitHub repository URL, if already created (you can send it later by editing your response)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Check every GitHub username on github.com before you submit. A wrong username means the lead can't add that member to the repository.</p>
+  </section>
+  <section>
+    <h3>Projects already taken</h3>
+    <p class="note">Updated by the instructor as registrations come in. Taken projects are also marked on the Projects tab.</p>
+    <div id="taken-list"></div>
+  </section>
+</div>
+</div>
+
+<!-- ============ COMMON RULES ============ -->
+<div class="view" id="view-rules" hidden></div>
+
+</div>
+</main>
+
+<script>
+/* Registration: paste the Google Form link here. TAKEN maps project number to team name, e.g. {"07":"Team Byte"}. */
+const FORM_URL = "";
+const TAKEN = {};
+
+const T = {
+  enc:"Encapsulation", inh:"Inheritance", poly:"Polymorphism", abs:"Abstract classes", intf:"Interfaces",
+  col:"Collections", gen:"Generics", exc:"Custom exceptions", en:"Enums", dt:"java.time",
+  io:"File I/O", str:"Streams & lambdas", thr:"Multithreading", sync:"Synchronization", cmp:"Comparator", pat:"Design patterns", q:"Queues"
+};
+
+const P = [
+{t:"Smart Parking Lot Management System", f:"Allocate parking spots, calculate fees and manage vehicle bookings.",
+ tags:["abs","poly","col","exc"],
+ obj:["Model a vehicle hierarchy with an abstract base class and concrete vehicle types.","Use polymorphism so each vehicle type calculates its own parking fee.","Track spot occupancy with Maps and report it by level and spot type."],
+ prob:"A multi-level parking lot has spots for two-wheelers, cars and large vehicles. When a vehicle arrives, staff need the nearest free spot of the right size. When it leaves, the system must work out the fee from the vehicle type and how long it stayed. Regular visitors can also book a spot for a time slot in advance. Build a Java application that handles entry, exit, fees and bookings for such a lot.",
+ must:["Define levels and spots, each with a size (two-wheeler, car, large).","Park a vehicle in the nearest free compatible spot and issue a ticket with entry time.","Exit a vehicle and print a receipt; fee depends on vehicle type and duration, with part-hours rounded up.","Create and cancel advance bookings for a spot and time slot; a booked spot can't be given to another vehicle in that slot.","Show live occupancy by level and spot type.","Refuse entry with a clear message when no compatible spot is free, using a custom exception."],
+ bonus:["EV spots with a charging surcharge.","Monthly pass holders who pay a flat fee.","A Swing or JavaFX map showing free and occupied spots."],
+ ent:["Vehicle","Car","Bike","Truck","ParkingSpot","Level","Ticket","Booking","FeeCalculator"],
+ demo:"Park three vehicles of different types, exit one after 2 h 30 min and show the receipt, then try to park when the level is full."},
+
+{t:"College Library Management System", f:"Manage books, members, borrowing, returns and overdue fines.",
+ tags:["enc","inh","col","dt","io"],
+ obj:["Encapsulate books, copies, members and loans as classes with validated state.","Model student and faculty members as subclasses with different borrowing rules.","Use java.time to compute due dates and fines, and save all data to files."],
+ prob:"The college library lends books to students and faculty. Each title can have several copies. Students and faculty have different borrowing limits and loan periods, and late returns attract a fine for each overdue day. Build an application that lets library staff manage the catalogue and members, issue and return copies, and see fines.",
+ must:["Add, update and delete books; each book can have several copies.","Register students and faculty with different borrowing limits and loan periods.","Issue a copy only if one is available and the member is within their limit.","Return a copy and calculate the fine for each day past the due date.","List available books and a member's current loans.","Save all data to files on exit and load it on start."],
+ bonus:["Reservation queue for books that are all on loan.","Search by title, author or ISBN with partial matches.","Overdue report sorted by fine amount."],
+ ent:["Book","BookCopy","Member","Student","Faculty","Loan","Library","FinePolicy"],
+ demo:"Issue a book to a student, return it five days late and show the fine; show a student hitting the limit while a faculty member can still borrow."},
+
+{t:"Student Course Registration System", f:"Register students for courses and prevent duplicate registrations.",
+ tags:["col","exc","intf","q"],
+ obj:["Use Sets and correctly written equality checks to stop duplicate registrations.","Design custom exceptions for each rule a registration can break.","Model the many-to-many relationship between students and courses."],
+ prob:"Each semester, students register for courses that have limited seats, prerequisites and credit values, and every student has a maximum credit load. Build a system that lets students add and drop courses while preventing duplicate registrations, seat overflow and prerequisite violations.",
+ must:["Admin adds courses with code, title, credits, seat capacity, time slot and prerequisites.","Students register for and drop courses.","Reject duplicate registrations and registrations that exceed the credit limit.","Check prerequisites against the student's completed courses.","Put students on a waitlist when a course is full and promote the first one when someone drops.","Print a student's timetable and a course's class list."],
+ bonus:["Timetable clash detection.","Import the course catalogue from a CSV file.","A GUI for students."],
+ ent:["Student","Course","Registration","Semester","Waitlist","RegistrationService","DuplicateRegistrationException","CourseFullException"],
+ demo:"Register a student twice for the same course and show the rejection; fill a course, drop one student and show the waitlist promotion."},
+
+{t:"College Attendance Management System", f:"Record attendance and calculate attendance percentages.",
+ tags:["col","str","en","io"],
+ obj:["Aggregate records with Maps and Streams to compute per-student and per-course statistics.","Use enums for attendance status.","Produce report files from program data."],
+ prob:"Faculty take attendance for every class session. Students below 75% attendance in a course are not allowed to sit the exam, so both faculty and students need accurate, up-to-date percentages. Build a system that records attendance session by session and reports percentages and defaulters.",
+ must:["Manage students, courses and sections.","Create a session for a date and mark each student present, absent or late.","Prevent marking the same session twice.","Calculate attendance percentage per student per course, counting late as present or half as set by the admin.","List defaulters below a configurable threshold (default 75%).","Export a course's attendance report to a CSV file."],
+ bonus:["Faculty and student logins with different menus.","Show how many more classes a student must attend to reach 75%.","A monthly attendance chart in the GUI."],
+ ent:["Student","Course","Section","Session","AttendanceRecord","AttendanceStatus","ReportGenerator"],
+ demo:"Mark four sessions, show a student at 50%, and show how many classes they need to reach 75%."},
+
+{t:"Hostel Room Allocation System", f:"Allocate rooms, check availability and prevent duplicate allocation.",
+ tags:["inh","col","en","exc"],
+ obj:["Model blocks, rooms and room types with inheritance or enums.","Use Maps to track who is in which room and enforce capacity.","Signal rule violations with custom exceptions."],
+ prob:"The hostel office allocates single, double and triple rooms across several blocks, with separate blocks for different groups of students. A student must never hold two rooms, and a room must never take more students than it has beds. Build a system the warden can use to allocate, transfer and vacate rooms and to see vacancies.",
+ must:["Manage blocks and rooms, each with a type, capacity and fee.","Register students with their room-type preference.","Allocate a room that matches block rules and has a free bed.","Prevent a student from being allocated twice.","Vacate a bed and transfer a student between rooms.","Show a vacancy report by block and room type."],
+ bonus:["Priority allocation by year of study or home distance.","Room change requests that the warden approves or rejects.","Mess fee calculation."],
+ ent:["Hostel","Block","Room","RoomType","Student","Allocation","AllocationService"],
+ demo:"Fill a double room, try to add a third student and show the rejection, transfer one student, then print the vacancy report."},
+
+{t:"College Canteen Order Management System", f:"Manage menu items, orders, bills and order status.",
+ tags:["en","col","intf","poly"],
+ obj:["Model the order lifecycle as an enum and allow only valid status changes.","Use Collections to manage the menu and a queue of pending orders.","Apply discounts and taxes through an interface so new rules can be added."],
+ prob:"The college canteen takes orders at the counter and the kitchen prepares them in order. Staff need to manage the menu, take orders with several items, print bills and track each order from placed to delivered. Build a system for the counter and the kitchen.",
+ must:["Add, update and remove menu items with category, price and availability.","Create an order with several items and quantities; unavailable items are refused.","Generate a bill with tax and any discount.","Move orders through PLACED → PREPARING → READY → DELIVERED and reject invalid jumps.","Show the kitchen's queue of pending orders, oldest first.","Print a daily sales summary."],
+ bonus:["Combo offers.","Token numbers shown when an order is ready.","Student wallet payments."],
+ ent:["MenuItem","Category","Order","OrderItem","OrderStatus","Bill","Canteen"],
+ demo:"Place two orders, move one through every status, try an invalid jump, then show the day's sales."},
+
+{t:"Online Examination Management System", f:"Manage questions, student answers, scores and results.",
+ tags:["abs","poly","col","thr"],
+ obj:["Design an abstract question type with subclasses that each check their own answers.","Store attempts and answers in suitable Collections.","Optionally use a thread to run an exam timer."],
+ prob:"Faculty want to run objective tests on the computer instead of on paper. They build a question bank, create an exam from it, and let students attempt it once within a time limit. Answers must be marked automatically, with optional negative marking, and results published as a rank list. Build this system.",
+ must:["Maintain a question bank with single-answer MCQ, multiple-answer MCQ and true/false questions.","Create an exam by choosing questions, marks per question and a duration.","Let a student attempt an exam and store their answers.","Evaluate answers automatically, each question type marking itself, with optional negative marking.","Show each student's score and percentage and a rank list for the exam.","Prevent a student from attempting the same exam twice."],
+ bonus:["A countdown timer thread that submits automatically when time runs out.","Shuffle question order for each student.","Question-wise analysis showing how many students got each one right."],
+ ent:["Question","McqQuestion","MultiSelectQuestion","TrueFalseQuestion","Exam","Attempt","Answer","Result","Evaluator"],
+ demo:"Two students take the same exam; show both scores, the rank list, and a blocked second attempt."},
+
+{t:"Bus Reservation Management System", f:"Manage routes, seats, reservations and cancellations.",
+ tags:["col","exc","dt","sync"],
+ obj:["Model routes, trips and seats with Collections.","Use java.time for departure times and refund rules.","Prevent double booking, including when two bookings happen at once."],
+ prob:"A bus operator runs several routes, each with stops and daily trips. Passengers choose a trip, see which seats are free, book one or more seats and may cancel later for a refund that depends on how close to departure they cancel. Build the operator's reservation system.",
+ must:["Manage buses, routes with stops, and trips by date and time.","Show the seat layout for a trip with free and booked seats.","Book one or more seats with passenger details.","Cancel a booking with a refund based on hours before departure.","Never allow the same seat on a trip to be booked twice.","Show a passenger's booking history."],
+ bonus:["Sleeper and seater seats with different fares.","Book between intermediate stops.","Simulate two clerks booking at the same moment with threads and show that synchronization prevents a double booking."],
+ ent:["Bus","Route","Stop","Trip","Seat","Booking","Passenger","RefundPolicy"],
+ demo:"Book seats, try the same seat again and show the rejection, then cancel two hours before departure and show the refund."},
+
+{t:"Railway Ticket Booking Simulator", f:"Allocate seats, process cancellations and maintain booking status.",
+ tags:["q","col","en","thr"],
+ obj:["Use Queues to manage RAC and waitlisted passengers in order.","Model booking status as an enum that changes on cancellation.","Generate unique PNR numbers and look bookings up by them."],
+ prob:"Train tickets are allocated as confirmed berths first, then RAC, then waitlist. When a confirmed passenger cancels, the first RAC passenger gets the berth and the first waitlisted passenger moves to RAC. Build a simulator for one or more trains that books tickets, handles cancellations and answers PNR status enquiries.",
+ must:["Define trains with coaches of different classes (SL, 3A, 2A) and berths.","Book a ticket for up to six passengers and generate a PNR.","Allocate confirmed berths, then RAC, then waitlist.","On cancellation, promote RAC and waitlisted passengers in order.","Show PNR status for any booking.","Prepare a chart listing passengers by coach and berth; fare depends on class and distance."],
+ bonus:["Berth preference (lower, middle, upper).","A Tatkal quota with a higher fare.","Concurrent bookings with threads."],
+ ent:["Train","Coach","Berth","Ticket","Passenger","Pnr","BookingStatus","ReservationSystem"],
+ demo:"Fill a coach, book two more tickets that go to RAC and waitlist, cancel one confirmed ticket and show both promotions."},
+
+{t:"Hospital Appointment Management System", f:"Manage doctors, patients, appointments and availability.",
+ tags:["intf","dt","col","exc"],
+ obj:["Represent doctor schedules and time slots with java.time.","Detect overlapping appointments for both doctors and patients.","Separate service logic from data classes through interfaces."],
+ prob:"Patients book appointments with doctors who work on different days and hours. A doctor can't see two patients in the same slot, and a patient can't be in two places at once. Reception staff need to book, cancel and reschedule appointments and see each doctor's day. Build this system.",
+ must:["Register doctors with specialisation and weekly availability.","Register patients.","Book an appointment in a free slot of the doctor's availability.","Prevent overlapping appointments for a doctor and for a patient.","Cancel and reschedule appointments.","Show a doctor's schedule for a day and search doctors by specialisation and date."],
+ bonus:["Emergency slots that can override normal bookings.","Visit notes and a patient's visit history.","A list of tomorrow's appointments for reminder calls."],
+ ent:["Doctor","Patient","Specialisation","TimeSlot","Schedule","Appointment","AppointmentService"],
+ demo:"Book two patients with one doctor, try an overlapping slot and show the rejection, then reschedule one appointment."},
+
+{t:"Pharmacy Inventory Management System", f:"Track medicines, stock levels, expiry dates and sales.",
+ tags:["gen","dt","str","io"],
+ obj:["Write a generic repository class used for medicines, batches and suppliers.","Use java.time to manage expiry dates.","Use Streams to build stock and expiry reports."],
+ prob:"A pharmacy stores each medicine in batches with different expiry dates. It must sell the batch that expires first, never sell expired stock, and reorder before running out. Build an inventory and billing system for the pharmacy.",
+ must:["Add, update and remove medicines.","Record stock as batches with quantity, cost and expiry date.","Sell from the earliest-expiring batch first.","Block the sale of expired stock.","Warn when a medicine falls below its reorder level.","Report batches expiring in the next 30 days, print sales bills and a daily summary."],
+ bonus:["Prescription-only medicines that need a prescription number.","Purchase orders to suppliers.","Save and load data with files or JDBC."],
+ ent:["Medicine","Batch","Inventory","Repository","Sale","SaleItem","Supplier"],
+ demo:"Sell a medicine that has two batches to show the earlier expiry is used, try to sell expired stock, and show a low-stock warning."},
+
+{t:"Blood Donor Management System", f:"Maintain donor records and search by blood group and location.",
+ tags:["col","str","dt","en"],
+ obj:["Validate donor data before it is stored.","Encode blood group compatibility as an enum or lookup table.","Search and filter donors with Streams."],
+ prob:"A blood bank keeps a list of volunteer donors. A donor can give blood again only 90 days after the last donation. When a hospital asks for blood, staff must quickly find eligible donors whose blood group is compatible with the patient and who live nearby. Build a donor management system.",
+ must:["Register donors with validated age, weight, blood group, city and phone.","Record donations and enforce the 90-day gap.","Search donors by blood group and city.","Apply blood group compatibility rules to a request (for example O− can give to anyone).","Create blood requests and track their status.","List eligible, compatible donors for a request."],
+ bonus:["Track stored units with a 42-day shelf life.","Sort donors by distance.","Export a donation certificate as a text file."],
+ ent:["Donor","BloodGroup","Donation","BloodRequest","CompatibilityChart","DonorRegistry"],
+ demo:"Search for B+ donors in a city, show a donor blocked by the 90-day rule, and match a request using compatibility rules."},
+
+{t:"Employee Leave Management System", f:"Apply for leave, approve requests and calculate leave balances.",
+ tags:["inh","intf","en","dt"],
+ obj:["Model employees and managers with inheritance.","Represent leave types and request status as enums.","Calculate leave days and balances with java.time."],
+ prob:"Employees apply for casual, sick or earned leave. Each type has a yearly quota. A request goes to the employee's manager, who approves or rejects it, and the balance changes only on approval. Build a leave management system for a small organisation.",
+ must:["Store employees and managers with a reporting structure.","Define leave types with yearly quotas.","Apply for leave for a date range; reject if the balance is too low or it overlaps an existing request.","Managers approve or reject requests with a remark.","Update balances only when a request is approved.","Show an employee's leave history and a manager's team calendar."],
+ bonus:["Exclude weekends and public holidays from leave days.","Carry forward unused earned leave.","Half-day leave."],
+ ent:["Employee","Manager","LeaveType","LeaveRequest","LeaveStatus","LeaveBalance","LeavePolicy"],
+ demo:"Apply for more leave than the balance allows and show the rejection, then approve a valid request and show the new balance."},
+
+{t:"Payroll Processing System", f:"Calculate salaries, allowances, deductions and net pay.",
+ tags:["abs","poly","intf","io"],
+ obj:["Build an employee hierarchy where each type works out gross pay its own way.","Represent allowances and deductions through interfaces.","Generate payslips and a payroll register as files."],
+ prob:"An organisation has permanent staff on monthly salary, contract staff on a fixed fee, and hourly workers. Each month payroll must add allowances, subtract deductions such as provident fund and tax, adjust for unpaid leave and produce a payslip for everyone. Build the payroll system.",
+ must:["Define permanent, contract and hourly employees; each calculates gross pay differently.","Add allowances such as HRA and DA as a percentage of basic pay.","Apply deductions: provident fund, professional tax and income tax by slab.","Reduce pay for loss-of-pay days.","Generate a payslip for each employee.","Produce a monthly payroll register with totals."],
+ bonus:["Annual tax statement per employee.","A bank transfer file listing net pay.","Payroll history across months."],
+ ent:["Employee","PermanentEmployee","ContractEmployee","HourlyEmployee","Allowance","Deduction","TaxCalculator","Payslip","PayrollRun"],
+ demo:"Run payroll for one employee of each type, including one with two loss-of-pay days, and show their payslips and the register total."},
+
+{t:"Personal Expense Tracker", f:"Record expenses, categorize spending and generate summaries.",
+ tags:["col","str","en","io"],
+ obj:["Use Streams and lambdas to filter, group and sum expenses.","Save and load data as CSV files.","Design a clean separation between data, storage and reports."],
+ prob:"Students want to know where their money goes each month. Build an application that records every expense with its category and payment mode, warns when a category goes over budget, and shows clear summaries for any month or date range.",
+ must:["Add, edit and delete expenses with amount, date, category, payment mode and note.","Let the user create their own categories.","Set a monthly budget per category and warn when it is crossed.","Summarise spending by category, month and payment mode.","Filter expenses by date range and amount.","Save to and load from a CSV file."],
+ bonus:["Recurring expenses such as rent or a phone plan.","Track income and savings.","Charts in JavaFX."],
+ ent:["Expense","Category","Budget","PaymentMode","ExpenseRepository","ReportService"],
+ demo:"Load a month of sample expenses, cross a category budget to show the warning, and print the category summary."},
+
+{t:"Bank Account Management Simulator", f:"Create accounts and perform deposits, withdrawals and transfers safely.",
+ tags:["inh","exc","thr","sync"],
+ obj:["Model savings and current accounts as subclasses with different rules.","Use exceptions for failed transactions.","Make transfers thread-safe and show it with concurrent threads."],
+ prob:"A bank offers savings accounts with a minimum balance and interest, and current accounts with an overdraft limit. Customers deposit, withdraw and transfer money, sometimes at the same moment from different counters. Build a simulator that keeps every balance correct.",
+ must:["Create savings and current accounts for customers.","Deposit and withdraw, respecting minimum balance or overdraft limit.","Transfer between accounts so that both sides change or neither does.","Throw a custom exception when funds are insufficient.","Keep a transaction history and print a statement.","Run several threads doing transfers at once and show balances stay correct."],
+ bonus:["Fixed deposits with maturity calculation.","A PIN check before transactions.","Daily withdrawal limit."],
+ ent:["Account","SavingsAccount","CurrentAccount","Customer","Transaction","Bank","InsufficientFundsException"],
+ demo:"Run two threads making many transfers between the same two accounts and show the total money in the bank is unchanged."},
+
+{t:"E-Commerce Shopping Cart System", f:"Manage products, cart items, discounts and order totals.",
+ tags:["intf","pat","col","gen"],
+ obj:["Use the Strategy pattern so discount rules can be swapped and combined.","Manage products and cart items with Collections.","Keep stock consistent when orders are placed."],
+ prob:"An online store lets customers browse products, fill a cart, apply coupons and place orders. Discounts come in several forms: a percentage off, a flat amount off, or buy-two-get-one. Build the cart and checkout part of the store.",
+ must:["Maintain a product catalogue with categories, prices and stock.","Add items to the cart, change quantity and remove items.","Apply percentage, flat and buy-X-get-Y discounts through interchangeable rules.","Validate coupon codes, including expiry and minimum order value.","Calculate the order total with tax and shipping.","Place an order, reduce stock, and reject the order if stock is short; show order history."],
+ bonus:["Wishlist.","Several customers with their own carts.","Invoice export to a file."],
+ ent:["Product","Category","Cart","CartItem","Discount","Coupon","Order","Customer","Inventory"],
+ demo:"Build a cart, apply two different discount types and a coupon, place the order, and show the reduced stock."},
+
+{t:"Food Delivery Order Management System", f:"Manage restaurant orders, delivery assignment and order status.",
+ tags:["intf","en","col","thr"],
+ obj:["Model the order lifecycle with enums.","Assign delivery partners with a simple nearest-available rule.","Optionally simulate order progress with threads."],
+ prob:"A food delivery platform takes orders from customers, sends them to restaurants, and assigns a delivery partner to pick each one up. Customers and restaurants need to see where each order is. Build the order management side of the platform.",
+ must:["Register restaurants with menus.","Customers place an order from one restaurant.","Assign the nearest available delivery partner.","Track order status from placed to delivered.","Mark partners busy and free again after delivery.","Charge delivery by distance and collect ratings for restaurant and partner."],
+ bonus:["Simulate order progress with threads.","Surge pricing at peak hours.","An order tracking timeline."],
+ ent:["Restaurant","MenuItem","Customer","Order","OrderStatus","DeliveryPartner","Location","DispatchService"],
+ demo:"Place three orders, show partners being assigned by distance, and take one order through to delivered."},
+
+{t:"Courier and Parcel Tracking System", f:"Register parcels and track their delivery status.",
+ tags:["inh","en","col","io"],
+ obj:["Model parcel types with inheritance and type-specific charges.","Keep a timestamped tracking history per parcel.","Generate unique tracking IDs and look parcels up by them."],
+ prob:"A courier company accepts parcels at branches, moves them through hubs and delivers them to receivers. Customers track parcels by ID, and parcels that can't be delivered after three attempts go back to the sender. Build the booking and tracking system.",
+ must:["Book a parcel with sender, receiver, weight, size and type (document, package, fragile).","Generate a unique tracking ID.","Calculate charges by weight, distance and type.","Record status updates at each hub with time and place.","Track a parcel by ID and show its full history.","Record delivery attempts and return to sender after three failures; show branch-wise reports."],
+ bonus:["Express and standard service.","Volumetric weight.","Proof of delivery with receiver name."],
+ ent:["Parcel","ParcelType","Customer","Address","Hub","TrackingEvent","Shipment","TariffCalculator"],
+ demo:"Book a fragile parcel, move it through two hubs, fail delivery three times and show the return to sender in its history."},
+
+{t:"Vehicle Rental Management System", f:"Manage vehicles, rental bookings, returns and rental charges.",
+ tags:["inh","poly","dt","exc"],
+ obj:["Model cars, bikes and vans as subclasses with their own rates.","Detect overlapping bookings with java.time.","Calculate charges polymorphically, including extra charges on return."],
+ prob:"A rental company lends cars, bikes and vans by the hour or the day. Customers search for vehicles free on their dates, book one, and return it later. Extra kilometres, late return and damage add to the bill. Build the rental system.",
+ must:["Maintain a fleet of cars, bikes and vans with hourly and daily rates.","Search vehicles free for a date range.","Book a vehicle and prevent overlapping bookings of the same vehicle.","Check the customer's driving licence details before booking.","Return a vehicle with odometer reading; charge for extra km, late return and damage.","Print a rental invoice."],
+ bonus:["Loyalty points.","Maintenance periods that make a vehicle unavailable.","A GUI."],
+ ent:["Vehicle","Car","Bike","Van","Customer","Rental","Invoice","RentalService"],
+ demo:"Book a car for two days, try an overlapping booking, then return it late with extra km and show the invoice."},
+
+{t:"Electric Vehicle Charging Station Management", f:"Allocate charging points and calculate charging costs.",
+ tags:["intf","poly","dt","thr"],
+ obj:["Model AC and DC charging points with different power and pricing.","Schedule slots without overlaps and manage a walk-in queue.","Optionally simulate charging sessions with threads."],
+ prob:"A charging station has slow AC points and fast DC points. Drivers can book a slot or join a queue on arrival. The cost depends on energy delivered and whether it is peak or off-peak time. Build a system to run the station.",
+ must:["Define charging points with type (AC slow, DC fast) and power rating.","Register vehicles with battery capacity and connector type.","Book a slot on a compatible point and prevent overlapping bookings.","Queue walk-in vehicles when all points are busy.","Calculate cost from kWh delivered and peak or off-peak tariff.","Print a session summary and a utilisation report per point."],
+ bonus:["Simulate charging progress with threads.","Estimate time to full charge.","Membership pricing."],
+ ent:["ChargingStation","ChargingPoint","AcPoint","DcPoint","Vehicle","Booking","ChargingSession","Tariff"],
+ demo:"Book two slots, fill all points so a walk-in joins the queue, end a session and show the cost at peak time."},
+
+{t:"Event Registration and Ticketing System", f:"Register participants, allocate tickets and manage capacity.",
+ tags:["col","exc","en","io"],
+ obj:["Manage capacity per ticket category with Collections.","Use custom exceptions for sold-out and duplicate cases.","Issue unique ticket IDs and prevent reuse at check-in."],
+ prob:"The college runs fests, workshops and talks, each with limited seats in categories such as general, VIP and student. Participants register, receive a ticket, and are checked in at the door. Build a system that sells tickets fairly and never goes over capacity.",
+ must:["Create events with venue, date, capacity and ticket categories with prices.","Register participants and block duplicate registration with the same email.","Issue tickets with unique IDs; refuse a category once sold out.","Keep a waitlist and promote the first person when someone cancels.","Check participants in at the door and refuse a ticket that has already been used.","Report tickets sold, revenue and check-ins per event."],
+ bonus:["Early-bird pricing.","Group registrations.","A short code string printed on each ticket for checking."],
+ ent:["Event","Venue","TicketCategory","Ticket","Participant","Registration","Waitlist","CheckIn"],
+ demo:"Sell out a category, register one more person onto the waitlist, cancel a ticket to promote them, then try to check in the same ticket twice."},
+
+{t:"Sports Tournament Management System", f:"Manage teams, fixtures, scores and points tables.",
+ tags:["cmp","col","inh","str"],
+ obj:["Sort the points table with Comparators on several keys.","Generate round-robin fixtures with an algorithm you design.","Compute player and team statistics."],
+ prob:"The college sports committee runs a league for several teams. Every team plays every other team once, results decide the points table, and the top four go to knockout rounds. Build a system to manage teams, fixtures, results and standings.",
+ must:["Register teams and players.","Generate round-robin fixtures so every pair meets once.","Record match results and award points (win 3, draw 1, loss 0).","Show the points table sorted by points, then goal difference, then head-to-head.","Track player statistics such as top scorers.","Create semi-finals and a final from the top four teams."],
+ bonus:["Support more than one sport using an abstract match type.","Schedule fixtures with dates and venues.","Export the table to a file."],
+ ent:["Tournament","Team","Player","Match","Fixture","Result","PointsTable","StandingComparator"],
+ demo:"Enter results for six matches between four teams, show the sorted table including a tie broken by goal difference, then generate the knockout stage."},
+
+{t:"Smart Classroom Resource Booking System", f:"Reserve classrooms and projectors while preventing scheduling conflicts.",
+ tags:["intf","dt","col","exc"],
+ obj:["Treat rooms, labs and projectors as bookable resources through a common interface.","Detect time overlaps with java.time.","Find free resources that match a request."],
+ prob:"Faculty often need an extra classroom, a lab or a projector for a particular hour. Today this is managed on paper and double bookings are common. Build a booking system that shows what is free, books it, and refuses any booking that clashes.",
+ must:["Define classrooms (capacity, smart board), labs and projectors as bookable resources.","Faculty book a resource for a date and time range.","Reject any booking that overlaps an existing booking of the same resource.","Check that a room's capacity fits the class size.","Cancel bookings and view the schedule by resource or by faculty.","Find free rooms for a slot and minimum capacity, and create weekly recurring bookings."],
+ bonus:["Admin override with a notice to the faculty who was moved.","Utilisation report per resource.","A calendar view in the GUI."],
+ ent:["Resource","Bookable","Classroom","Lab","Projector","Faculty","Booking","TimeRange","BookingService"],
+ demo:"Book a room 10:00–11:00, try 10:30–11:30 and show the rejection, then search for free rooms with capacity 60 at that time."}
+];
+
+const COMMON_MUST = [
+  "Java 17 or later, built with standard Java only unless your instructor allows a library.",
+  "At least one inheritance hierarchy, one interface and one abstract class, used where they make sense.",
+  "At least one custom exception; invalid input never crashes the program.",
+  "Main data kept in Collections (List, Set, Map, Queue), not fixed-size arrays.",
+  "Data saved to and loaded from files, so it survives a restart.",
+  "A menu-driven console interface at minimum. A GUI counts as a bonus.",
+  "Classes organised into packages, with private fields and meaningful names."
+];
+const DELIVERABLES = [
+  ["Source code","In the team lead's GitHub repository, under src/, merged into main and tagged v1.0."],
+  ["README.md","Team members, project title, how to compile and run, and sample input."],
+  ["UML class diagram","docs/uml.png, showing classes, relationships and key methods."],
+  ["Project report","docs/report.pdf, in the report format below."],
+  ["Presentation slides","docs/slides.pdf, 8–12 slides."],
+  ["Demo video (optional)","3–5 minutes, unlisted YouTube or Drive link in the README."]
+];
+const REPORT = [
+  ["Introduction","Purpose of the system and who uses it."],
+  ["Problem Description","The problem in your own words, with the requirements you implemented."],
+  ["Design","UML class diagram and why you chose each inheritance, interface and collection."],
+  ["Implementation","Main classes and how they work together. Short excerpts only, no full listings."],
+  ["Results and Screenshots","Screens of each feature, including error cases."],
+  ["Team Contribution","Who built what, with links to each member's pull requests."],
+  ["Conclusion","What works, what doesn't, and what you would add next."],
+  ["References","Books, websites and tools you used, cited properly."]
+];
+const RUBRIC = [
+  ["Functionality",40,"All mandatory requirements work in the demo; invalid input is handled."],
+  ["Code Quality",20,"Sound OOP design, encapsulation, clear names, no duplicated logic; small commits merged through reviewed pull requests."],
+  ["Innovation",10,"Bonus features or well-argued ideas of your own."],
+  ["Documentation",15,"Report follows the format, UML matches the code, README is complete, commit messages are meaningful."],
+  ["Presentation / Demo",15,"Clear live demo from a fresh clone; every member explains their own part."]
+];
+const TIMELINE = [
+  ["1 Dec 2026","Project allocation","Repository created, all members and the instructor (asesh2024) added, README lists team and chosen project, Issues created for each requirement."],
+  ["15 Dec 2026","Progress review","Core classes and at least half the mandatory features merged into main. Every member has at least one merged pull request. Draft UML in docs/."],
+  ["30 Dec 2026","Final submission","All features, report and slides merged. Tag v1.0 pushed by 23:59. Commits after the tag are not evaluated."],
+  ["5 Jan 2027","Presentation","Live demo run from a fresh clone of the tagged version, followed by questions to each member."]
+];
+const INTEGRITY = [
+  "This is a group project for teams of 3–4. Each member must write and commit their own share of the code.",
+  "The GitHub history shows who wrote what. Marks may be adjusted for a member whose contribution is missing from the history or who can't explain their code in the viva.",
+  "Cite every external resource you use: books, websites, tutorials and AI tools. Say in the report what each one helped with.",
+  "Copying code from another team or the internet without citation, or submitting work you can't explain, is plagiarism and will be penalised.",
+  "Don't make your repository public until results are declared."
+];
+const OUTCOMES = [
+  "Analyse a real-world problem and turn it into requirements.",
+  "Design a software solution as classes and relationships, shown in a UML diagram.",
+  "Implement and test a working Java application.",
+  "Collaborate on one codebase with Git branches, pull requests and code review.",
+  "Present technical work clearly and defend design decisions."
+];
+
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const pad = n => String(n).padStart(2,"0");
+const ul = a => "<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
+const tagsHtml = t => '<div class="tags">'+t.map(k=>'<span class="tag">'+esc(T[k])+'</span>').join("")+'</div>';
+
+/* catalogue */
+const grid = document.getElementById("grid");
+grid.innerHTML = P.map((p,i)=>`<a class="card" href="#p-${pad(i+1)}" data-s="${esc((p.t+" "+p.f+" "+p.tags.map(k=>T[k]).join(" ")).toLowerCase())}">
+  <span class="num">P${pad(i+1)}${TAKEN[pad(i+1)]?' <span class="taken">Taken · '+esc(TAKEN[pad(i+1)])+'</span>':' <span class="open">Available</span>'}</span><h3>${esc(p.t)}</h3><p>${esc(p.f)}</p>${tagsHtml(p.tags)}</a>`).join("");
+const q = document.getElementById("q");
+q.addEventListener("input",()=>{
+  const v=q.value.trim().toLowerCase(); let n=0;
+  grid.querySelectorAll(".card").forEach(c=>{const ok=!v||c.dataset.s.includes(v); c.hidden=!ok; if(ok)n++;});
+  document.getElementById("empty").hidden = n>0;
+});
+
+/* shared blocks */
+function deliverablesHtml(){
+  return '<div class="tbl"><table><thead><tr><th>Item</th><th>Where and what</th></tr></thead><tbody>'+
+    DELIVERABLES.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${esc(d[1])}</td></tr>`).join("")+'</tbody></table></div>';
+}
+function reportHtml(){
+  return '<div class="tbl"><table><thead><tr><th class="num">#</th><th>Chapter</th><th>Contents</th></tr></thead><tbody>'+
+    REPORT.map((r,i)=>`<tr><td class="num">${i+1}</td><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")+'</tbody></table></div>';
+}
+function rubricHtml(){
+  return '<div class="tbl"><table><thead><tr><th>Criteria</th><th>What examiners look for</th><th class="num">Marks</th></tr></thead><tbody>'+
+    RUBRIC.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[2])}</td><td class="num">${r[1]}</td></tr>`).join("")+
+    '<tr class="total"><td>Total</td><td></td><td class="num">100</td></tr></tbody></table></div>';
+}
+function timelineHtml(){
+  return '<div class="tbl"><table><thead><tr><th>Date</th><th>Milestone</th><th>What must be on GitHub</th></tr></thead><tbody>'+
+    TIMELINE.map(r=>`<tr><td class="date">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join("")+'</tbody></table></div>';
+}
+
+/* project handout */
+const SECS = ["Project Title","Objective","Problem Statement","Requirements","Deliverables","Report Format","Evaluation Rubric","Timeline","Academic Integrity","Expected Learning Outcomes"];
+function sec(i,body){return `<section id="s${i+1}"><div class="sec-h"><span class="n">${pad(i+1)}</span><h3>${SECS[i]}</h3></div>${body}</section>`;}
+function renderProject(idx){
+  const p=P[idx], id=pad(idx+1), v=document.getElementById("view-project");
+  const prev = idx>0?`#p-${pad(idx)}`:"", next = idx<P.length-1?`#p-${pad(idx+2)}`:"";
+  v.innerHTML = `
+  <div class="crumbs"><a href="#projects">← All projects</a>
+    <div class="pager"><a class="btn" href="${prev||"#projects"}" ${prev?"":'aria-disabled="true"'}>← P${pad(idx)}</a><a class="btn" href="${next||"#projects"}" ${next?"":'aria-disabled="true"'}>P${pad(idx+2)} →</a></div></div>
+  <div class="doc">
+    <nav class="toc" aria-label="Handout sections">${SECS.map((s,i)=>`<a href="#p-${id}" data-jump="s${i+1}"><span>${pad(i+1)}</span>${s}</a>`).join("")}</nav>
+    <article class="sheet">
+      ${sec(0,`<div class="titleblock"><span class="eyebrow">Project P${id}</span><h2>${esc(p.t)}</h2>
+        <div class="meta"><span>${TAKEN[id]?'<span class="taken">Taken · '+esc(TAKEN[id])+'</span>':'<span class="open">Available</span>'}</span><span>Group project, 3–4 students</span><span>Java 17+</span><span>Due 30 Dec 2026</span></div></div>
+        <p>${esc(p.f)}</p>${tagsHtml(p.tags)}`)}
+      ${sec(1,`<p>By the end of this project your team should be able to:</p>${ul(["Apply object-oriented programming concepts: classes, objects, encapsulation, inheritance and polymorphism.",...p.obj])}`)}
+      ${sec(2,`<p>${esc(p.prob)}</p>`)}
+      ${sec(3,`<div class="sub"><h4>Mandatory requirements</h4>${ul(p.must)}</div>
+        <div class="sub"><h4>Optional / bonus features</h4>${ul(p.bonus)}</div>
+        <div class="sub"><h4>Applies to every project</h4>${ul(COMMON_MUST)}</div>
+        <div class="sub"><h4>Classes you will probably need</h4><p class="note">A starting point for your design, not a fixed list. Add, rename or merge classes as your UML develops.</p>
+        <div class="entities">${p.ent.map(e=>"<code>"+esc(e)+"</code>").join("")}</div></div>`)}
+      ${sec(4,deliverablesHtml()+`<div class="callout demo"><b>Demo scenario you must show.</b> ${esc(p.demo)}</div>`)}
+      ${sec(5,reportHtml()+'<p class="note">10–20 pages, PDF, with a cover page listing project number, title, team members and the repository link.</p>')}
+      ${sec(6,rubricHtml())}
+      ${sec(7,timelineHtml())}
+      ${sec(8,ul(INTEGRITY))}
+      ${sec(9,`<p>After completing the project, students should be able to:</p>${ul([...OUTCOMES,"Apply "+p.tags.map(k=>T[k]).join(", ")+" in a working application."])}`)}
+    </article>
+  </div>`;
+  v.querySelectorAll("[data-jump]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView();}));
+}
+
+/* rules view */
+document.getElementById("view-rules").innerHTML = `
+<div class="guide">
+  <section><span class="eyebrow">Same for all 24 projects</span><h2>Rules, marks and dates</h2>
+  <p>These sections are repeated in every project handout. They are collected here so you can read them once.</p></section>
+  <section><h2>Timeline</h2>${timelineHtml()}</section>
+  <section><h2>Deliverables</h2>${deliverablesHtml()}</section>
+  <section><h2>Evaluation rubric</h2>${rubricHtml()}</section>
+  <section><h2>Report format</h2>${reportHtml()}</section>
+  <section><h2>Requirements for every project</h2>${ul(COMMON_MUST)}</section>
+  <section><h2>Academic integrity</h2>${ul(INTEGRITY)}</section>
+  <section><h2>Expected learning outcomes</h2>${ul(OUTCOMES)}</section>
+</div>`;
+
+/* register view */
+const EMBED_URL = FORM_URL + (FORM_URL.includes("?") ? "&" : "?") + "embedded=true";
+document.getElementById("reg-cta").innerHTML = FORM_URL.startsWith("https://")
+  ? `<div class="formbox"><iframe src="${esc(EMBED_URL)}" title="Team registration form" loading="lazy">Loading…</iframe></div>
+     <p class="note">Form not showing? <a href="${esc(FORM_URL)}" target="_blank" rel="noopener">Open it in a new tab ↗</a></p>`
+  : `<div class="callout warn"><b>Registration opens soon.</b> The form link will appear here. Gather the details below in the meantime.</div>`;
+const takenIds = Object.keys(TAKEN).sort();
+document.getElementById("taken-list").innerHTML = takenIds.length
+  ? '<div class="tbl"><table><thead><tr><th>Project</th><th>Team</th></tr></thead><tbody>'+
+    takenIds.map(k=>`<tr><td><a href="#p-${k}">P${k} · ${esc(P[parseInt(k,10)-1]?.t||"")}</a></td><td>${esc(TAKEN[k])}</td></tr>`).join("")+'</tbody></table></div>'
+  : '<p class="empty">None yet. All 24 projects are available.</p>';
+
+/* copy buttons */
+document.querySelectorAll(".cmd").forEach(box=>{
+  const b=document.createElement("button"); b.type="button"; b.textContent="Copy"; box.appendChild(b);
+  b.addEventListener("click",()=>{
+    const text=[...box.querySelector("pre").childNodes].map(n=>n.nodeType===1&&n.classList.contains("c")?"":n.textContent).join("").replace(/\n{3,}/g,"\n\n").trim();
+    const done=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400);};
+    try{navigator.clipboard.writeText(text).then(done,()=>sel(box));}catch(e){sel(box);}
+  });
+});
+function sel(box){const r=document.createRange();r.selectNodeContents(box.querySelector("pre"));const s=getSelection();s.removeAllRanges();s.addRange(r);}
+
+/* checklist memory (this browser only) */
+document.querySelectorAll("#checklist input").forEach(c=>{
+  try{c.checked=localStorage.getItem("aoop-"+c.id)==="1";}catch(e){}
+  c.addEventListener("change",()=>{try{localStorage.setItem("aoop-"+c.id,c.checked?"1":"0");}catch(e){}});
+});
+
+/* routing */
+function route(){
+  const h=location.hash.slice(1)||"projects";
+  const m=h.match(/^p-(\d{2})$/);
+  let tab = m?"projects":(["projects","register","github","rules"].includes(h)?h:"projects");
+  document.getElementById("view-register").hidden = tab!=="register";
+  document.getElementById("view-projects").hidden = !(tab==="projects"&&!m);
+  document.getElementById("view-project").hidden = !m;
+  document.getElementById("view-github").hidden = tab!=="github";
+  document.getElementById("view-rules").hidden = tab!=="rules";
+  if(m){const i=parseInt(m[1],10)-1; if(P[i]) renderProject(i); else {location.hash="projects";return;}}
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===tab?"page":"false"));
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route); route();
+</script>
+</body>
+</html>
