@@ -569,7 +569,7 @@ git push origin v1.0</pre></div>
   </section>
   <section>
     <h3>Projects already taken</h3>
-    <p class="note">Updated by the instructor as registrations come in. Taken projects are also marked on the Projects tab.</p>
+    <p class="note">Updated automatically a minute or so after each registration. Taken projects are also marked on the Projects tab.</p>
     <div id="taken-list"></div>
   </section>
 </div>
@@ -584,7 +584,9 @@ git push origin v1.0</pre></div>
 <script>
 /* Registration: paste the Google Form link here. TAKEN maps project number to team name, e.g. {"07":"Team Byte"}. */
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfZxv872Stg4KsOvY-RjP2cN2T2IHaiY5HxP-mGiU3khaM5Sg/viewform";
-const TAKEN = {};
+let TAKEN = {};
+/* Live taken list: URL of the Apps Script web app (doGet). Empty = use TAKEN above only. */
+const STATUS_URL = "https://script.google.com/macros/s/AKfycbxfgm-6TO23B4wsFRLxh4AMn-L2YTKZZGQzjGYKxYlM5Tydj0mtFbczgqNh_XEtRWLy/exec";
 
 const T = {
   enc:"Encapsulation", inh:"Inheritance", poly:"Polymorphism", abs:"Abstract classes", intf:"Interfaces",
@@ -872,8 +874,12 @@ const tagsHtml = t => '<div class="tags">'+t.map(k=>'<span class="tag">'+esc(T[k
 
 /* catalogue */
 const grid = document.getElementById("grid");
+function renderGrid(){
 grid.innerHTML = P.map((p,i)=>`<a class="card" href='#p-${pad(i+1)}' data-s="${esc((p.t+" "+p.f+" "+p.tags.map(k=>T[k]).join(" ")).toLowerCase())}">
   <span class="num">P${pad(i+1)}${TAKEN[pad(i+1)]?' <span class="taken">Taken · '+esc(TAKEN[pad(i+1)])+'</span>':' <span class="open">Available</span>'}</span><h3>${esc(p.t)}</h3><p>${esc(p.f)}</p>${tagsHtml(p.tags)}</a>`).join("");
+if(typeof q!=="undefined") q.dispatchEvent(new Event("input"));
+}
+renderGrid();
 const q = document.getElementById("q");
 q.addEventListener("input",()=>{
   const v=q.value.trim().toLowerCase(); let n=0;
@@ -953,11 +959,14 @@ document.getElementById("reg-cta").innerHTML = FORM_URL.startsWith("https://")
   ? `<div class="formbox"><iframe src="${esc(EMBED_URL)}" title="Team registration form" loading="lazy">Loading…</iframe></div>
      <p class="note">Form not showing? <a href='${esc(FORM_URL)}' target="_blank" rel="noopener">Open it in a new tab ↗</a></p>`
   : `<div class="callout warn"><b>Registration opens soon.</b> The form link will appear here. Gather the details below in the meantime.</div>`;
+function renderTaken(){
 const takenIds = Object.keys(TAKEN).sort();
 document.getElementById("taken-list").innerHTML = takenIds.length
   ? '<div class="tbl"><table><thead><tr><th>Project</th><th>Team</th></tr></thead><tbody>'+
     takenIds.map(k=>`<tr><td><a href='#p-${k}'>P${k} · ${esc(P[parseInt(k,10)-1]?.t||"")}</a></td><td>${esc(TAKEN[k])}</td></tr>`).join("")+'</tbody></table></div>'
   : '<p class="empty">None yet. All 24 projects are available.</p>';
+}
+renderTaken();
 
 /* copy buttons */
 document.querySelectorAll(".cmd").forEach(box=>{
@@ -991,6 +1000,14 @@ function route(){
   window.scrollTo(0,0);
 }
 addEventListener("hashchange",route); route();
+if(STATUS_URL.startsWith("https://")){
+  fetch(STATUS_URL,{cache:"no-store"}).then(r=>r.json()).then(d=>{
+    if(!d||typeof d.taken!=="object") return;
+    TAKEN=Object.assign({},TAKEN,d.taken);
+    renderGrid(); renderTaken();
+    const m=location.hash.match(/^#p-(\d{2})$/); if(m&&P[parseInt(m[1],10)-1]) renderProject(parseInt(m[1],10)-1);
+  }).catch(()=>{});
+}
 </script>
 </body>
 </html>
