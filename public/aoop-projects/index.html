@@ -74,6 +74,10 @@ main .wrap{padding-block:28px 64px}
 .card .num{font:600 12px/1 var(--f-mono);color:var(--accent)}
 .card h3{font-size:17px;font-weight:600}
 .card p{font-size:14px;color:var(--muted)}
+.card.is-taken{background:var(--sunken);border-style:dashed}
+.card.is-taken h3,.card.is-taken p,.card.is-taken .tags{opacity:.45}
+.card.is-taken .num{color:var(--muted)}
+.card.is-taken h3{text-decoration:line-through;text-decoration-thickness:1px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font:500 11.5px/1 var(--f-mono);padding:5px 7px;border-radius:5px;background:var(--accent-soft);color:var(--accent)}
 .empty{color:var(--muted)}
@@ -875,7 +879,7 @@ const tagsHtml = t => '<div class="tags">'+t.map(k=>'<span class="tag">'+esc(T[k
 /* catalogue */
 const grid = document.getElementById("grid");
 function renderGrid(){
-grid.innerHTML = P.map((p,i)=>`<a class="card" href='#p-${pad(i+1)}' data-s="${esc((p.t+" "+p.f+" "+p.tags.map(k=>T[k]).join(" ")).toLowerCase())}">
+grid.innerHTML = P.map((p,i)=>`<a class="card${TAKEN[pad(i+1)]?' is-taken':''}" href='#p-${pad(i+1)}' data-s="${esc((p.t+" "+p.f+" "+p.tags.map(k=>T[k]).join(" ")).toLowerCase())}">
   <span class="num">P${pad(i+1)}${TAKEN[pad(i+1)]?' <span class="taken">Taken · '+esc(TAKEN[pad(i+1)])+'</span>':' <span class="open">Available</span>'}</span><h3>${esc(p.t)}</h3><p>${esc(p.f)}</p>${tagsHtml(p.tags)}</a>`).join("");
 if(typeof q!=="undefined") q.dispatchEvent(new Event("input"));
 }
