@@ -553,7 +553,7 @@ git push origin v1.0</pre></div>
   <section>
     <span class="eyebrow">Team lead only · one form per team</span>
     <h2>Register your team</h2>
-    <p>The team lead fills in one registration form for the whole team, after agreeing the project with the other members. Projects are allocated first come, first served by the time the form is submitted, so give a second choice in case your first is already taken.</p>
+    <p>The team lead fills in one registration form for the whole team, after agreeing the project with the other members. Projects are allocated first come, first served by the time the form is submitted, so give a second choice in case your first is already taken. Registration closes at <b>11:59 PM on 1 December 2026</b>.</p>
     <div id="reg-cta"></div>
   </section>
   <section>
@@ -881,7 +881,6 @@ const grid = document.getElementById("grid");
 function renderGrid(){
 grid.innerHTML = P.map((p,i)=>`<a class="card${TAKEN[pad(i+1)]?' is-taken':''}" href='#p-${pad(i+1)}' data-s="${esc((p.t+" "+p.f+" "+p.tags.map(k=>T[k]).join(" ")).toLowerCase())}">
   <span class="num">P${pad(i+1)}${TAKEN[pad(i+1)]?' <span class="taken">Taken · '+esc(TAKEN[pad(i+1)])+'</span>':' <span class="open">Available</span>'}</span><h3>${esc(p.t)}</h3><p>${esc(p.f)}</p>${tagsHtml(p.tags)}</a>`).join("");
-if(typeof q!=="undefined") q.dispatchEvent(new Event("input"));
 }
 renderGrid();
 const q = document.getElementById("q");
@@ -959,8 +958,12 @@ document.getElementById("view-rules").innerHTML = `
 
 /* register view */
 const EMBED_URL = FORM_URL + (FORM_URL.includes("?") ? "&" : "?") + "embedded=true";
-document.getElementById("reg-cta").innerHTML = FORM_URL.startsWith("https://")
-  ? `<div class="formbox"><iframe src="${esc(EMBED_URL)}" title="Team registration form" loading="lazy">Loading…</iframe></div>
+const REG_CLOSES = new Date("2026-12-01T23:59:00+05:30");
+const regOpen = Date.now() < REG_CLOSES.getTime();
+document.getElementById("reg-cta").innerHTML = !regOpen
+  ? `<div class="callout warn"><b>Registration closed</b> at 11:59 PM on 1 December 2026. Teams that have not registered should speak to the instructor.</div>`
+  : FORM_URL.startsWith("https://")
+  ? `<div class="callout"><b>Registration closes at 11:59 PM (IST) on 1 December 2026.</b> After that the form stops accepting responses.</div><div class="formbox"><iframe src="${esc(EMBED_URL)}" title="Team registration form" loading="lazy">Loading…</iframe></div>
      <p class="note">Form not showing? <a href='${esc(FORM_URL)}' target="_blank" rel="noopener">Open it in a new tab ↗</a></p>`
   : `<div class="callout warn"><b>Registration opens soon.</b> The form link will appear here. Gather the details below in the meantime.</div>`;
 function renderTaken(){
@@ -1008,7 +1011,7 @@ if(STATUS_URL.startsWith("https://")){
   fetch(STATUS_URL,{cache:"no-store"}).then(r=>r.json()).then(d=>{
     if(!d||typeof d.taken!=="object") return;
     TAKEN=Object.assign({},TAKEN,d.taken);
-    renderGrid(); renderTaken();
+    renderGrid(); q.dispatchEvent(new Event("input")); renderTaken();
     const m=location.hash.match(/^#p-(\d{2})$/); if(m&&P[parseInt(m[1],10)-1]) renderProject(parseInt(m[1],10)-1);
   }).catch(()=>{});
 }
