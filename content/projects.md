@@ -35,7 +35,12 @@ Web applications have a huge attack surface, and OWASP Top 10 flaws such as inje
 
 *Team:* Singirikonda Saimahima, Podila Lakshmi Prasanna, Mandru Sirisha.
 
-**Paper accepted, on a separate topic from this project:** “Protocol-Invariant Cross-Chain Attack Detection: Domain-Generalized Monitoring for Previously Unseen Bridges”, International Conference on Intelligent Networks and Data-driven Intelligent Applications (ICon INDIA 2026). Registered and presented papers will be considered for IEEE Xplore.
+**Paper presented, on a separate topic from this project:** “Protocol-Invariant Cross-Chain Attack Detection: Domain-Generalized Monitoring for Previously Unseen Bridges”, International Conference on Intelligent Networks and Data-driven Intelligent Applications (ICon INDIA 2026), held under the auspices of IEEE Madras Section and IEEE ComSoc, Puducherry, 20–22 November 2026. Presented by Singirikonda Saimahima. Registered and presented papers will be considered for IEEE Xplore.
+
+<figure class="certificate">
+<a href="/static/img/projects/c19-icon-india-2026-certificate.jpg"><img src="/static/img/projects/c19-icon-india-2026-certificate.jpg" alt="ICon INDIA 2026 certificate: Singirikonda Saimahima presented the paper Protocol-Invariant Cross-Chain Attack Detection, with co-authors Podila Lakshmi Prasanna, Sirisha Mandru and Asesh Tripathy, Puducherry, 20–22 November 2026" width="900" height="1265" loading="lazy"></a>
+<figcaption>Presentation certificate, ICon INDIA 2026. Tap to enlarge.</figcaption>
+</figure>
 
 #### C20 (Cyber-20): Federated Collaborative Threat Detection
 
