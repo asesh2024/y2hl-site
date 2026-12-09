@@ -1,0 +1,8 @@
+﻿Course,Theory of Computation
+Name,Ravi Kumar
+Student ID,S2
+
+Quiz,CO,Best,Last,Out of,Attempts,Passed,Last tried
+Topic 1: Deterministic finite automata (DFA),CO1,6,6,10,1,yes,2026-12-01
+Topic 2: NFA and DFA–NFA equivalence,CO1,7,7,10,1,yes,2026-12-01
+Check,ac18f3d2
