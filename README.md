@@ -74,6 +74,34 @@ A topic gets a self-marking quiz when `content/courses/<course>/quizzes/<topic-f
 
 With `"co_test_size": 20` in `course.json`, each course outcome also gets a test of 20 random questions drawn from its topic quizzes. The **My marks** page (`marks.html`) is created automatically. Marks are saved in each student's own browser only.
 
+## Faculty kit (for teachers)
+
+A course with `"faculty_kit": true` in its `course.json` gets a **For teachers** page (`faculty.html`), linked from the course page and its side menu, and listed on `/faculty/`. Teachers at other colleges use it to:
+
+1. paste their own course outcomes and map them to this course's topics (**Suggest mapping** gives a first guess from shared words; they tick and untick the rest),
+2. load the marks CSV files their students download from **My marks**, and see each student's score and the class attainment level for each of their outcomes,
+3. download an attainment spreadsheet (with columns for their own mid-sem, end-sem, lab and skill levels and weights) and the question bank tagged to their outcomes.
+
+Everything runs in the teacher's browser; no marks are uploaded. Each student CSV ends with a `Check,<code>` row, so the page can say if a file was edited after download (a deterrent, not security).
+
+To enable it for a course, add to its `course.json`:
+
+```json
+"faculty_kit": true,
+"outcome_levels": {"CO1": "Apply", "CO2": "Analyse"}
+```
+
+`outcome_levels` gives the Bloom level shown for each Y2HL CO in the question bank. The spreadsheet library (SheetJS) is in `static/js/vendor/` and loads only on faculty pages.
+
+### Tests
+
+```
+node --test tests/js/
+python -m unittest discover -s tests -p "test_*.py"
+```
+
+The first tests the attainment calculations; the second builds the site and checks the faculty pages. Both also run on every push. To remake the sample student files in `tests/fixtures/marks/`, run `node tests/fixtures/make-marks.js`.
+
 ## Publish (GitHub Pages, free)
 
 1. Create a GitHub repository (for example `y2hl-site`) and push this folder to its `main` branch.

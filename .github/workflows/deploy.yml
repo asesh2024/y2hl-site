@@ -23,6 +23,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node --test tests/js/
+      - run: python -m unittest discover -s tests -p "test_*.py"
       - id: pages
         uses: actions/configure-pages@v5
       # base_path is "" once the custom domain is connected, "/<repo>" before that.

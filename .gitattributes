@@ -1,1 +1,2 @@
 tests/fixtures/marks/*.csv -text
+static/js/vendor/* -text
