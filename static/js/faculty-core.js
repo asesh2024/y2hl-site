@@ -102,8 +102,55 @@
     return map;
   }
 
+  // ---- Attainment ---------------------------------------------------------------------------------
+
+  function round1(x) { return Math.round(x * 10) / 10; }
+
+  // levels = thresholds (% of students reaching target) for Level 3, 2 and 1.
+  function levelFor(pct, levels) {
+    if (pct >= levels[0]) return 3;
+    if (pct >= levels[1]) return 2;
+    if (pct >= levels[2]) return 1;
+    return 0;
+  }
+
+  function attainment(students, outcomes, mapping, totals, opts) {
+    var problems = [], seen = {}, rows = [];
+    students.forEach(function (s) {
+      if (s.id) {
+        if (seen[s.id]) {
+          problems.push("Student ID " + s.id + " appears more than once; only the first file is used.");
+          return;
+        }
+        seen[s.id] = 1;
+      } else {
+        problems.push((s.name || "A file") + " has no Student ID.");
+      }
+      var scores = {}, reached = {};
+      outcomes.forEach(function (o) {
+        var topics = mapping[o.id] || [];
+        var max = topics.reduce(function (a, n) { return a + (totals[n] || 0); }, 0);
+        if (!topics.length || !max) { scores[o.id] = null; reached[o.id] = null; return; }
+        var got = topics.reduce(function (a, n) { return a + (s.best[n] || 0); }, 0);
+        scores[o.id] = round1(100 * got / max);
+        reached[o.id] = scores[o.id] >= opts.target;
+      });
+      rows.push({ id: s.id, name: s.name, check: s.check, scores: scores, reached: reached });
+    });
+    var counted = Math.max(rows.length, +opts.classStrength || 0), summary = {};
+    outcomes.forEach(function (o) {
+      var mapped = (mapping[o.id] || []).length;
+      var covered = (mapping[o.id] || []).some(function (n) { return totals[n] > 0; });
+      var reached = rows.filter(function (r) { return r.reached[o.id] === true; }).length;
+      var pct = covered && counted ? round1(100 * reached / counted) : null;
+      summary[o.id] = { mapped: mapped, reached: reached, counted: counted, pct: pct,
+        level: pct === null ? null : levelFor(pct, opts.levels) };
+    });
+    return { rows: rows, summary: summary, problems: problems };
+  }
+
   var api = { parseCsv: parseCsv, parseMarksFile: parseMarksFile, parseOutcomes: parseOutcomes,
-    suggestMapping: suggestMapping, defaultMapping: defaultMapping };
+    suggestMapping: suggestMapping, defaultMapping: defaultMapping, levelFor: levelFor, attainment: attainment };
   if (typeof window !== "undefined") window.Y2HLFaculty = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();

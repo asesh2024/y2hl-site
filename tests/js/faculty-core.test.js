@@ -104,3 +104,60 @@ test("no overlap gives empty list", () => {
 test("default mapping mirrors Y2HL COs", () => {
   assert.deepStrictEqual(F.defaultMapping([{ num: 1, co: "CO1" }, { num: 8, co: "CO2" }]), { CO1: [1], CO2: [8] });
 });
+
+// ---- Task 4: attainment ----
+
+const TOTALS = { 1: 10, 2: 10, 3: 10 };
+const OPTS = { target: 60, levels: [70, 60, 50] };
+const stu = (id, best, name) => ({ ok: true, id, name: name || "Student " + id, check: "ok", best });
+const O1 = [{ id: "CO1", text: "x" }];
+
+test("level thresholds are inclusive", () => {
+  const L = [70, 60, 50];
+  assert.strictEqual(F.levelFor(70, L), 3);
+  assert.strictEqual(F.levelFor(69.9, L), 2);
+  assert.strictEqual(F.levelFor(60, L), 2);
+  assert.strictEqual(F.levelFor(50, L), 1);
+  assert.strictEqual(F.levelFor(49.9, L), 0);
+});
+
+test("scores sum mapped quizzes", () => {
+  const r = F.attainment([stu("S1", { 1: 8, 2: 4 })], O1, { CO1: [1, 2] }, TOTALS, OPTS);
+  assert.strictEqual(r.rows[0].scores.CO1, 60);
+  assert.strictEqual(r.rows[0].reached.CO1, true);
+  assert.deepStrictEqual(r.summary.CO1, { mapped: 2, reached: 1, counted: 1, pct: 100, level: 3 });
+});
+
+test("unattempted mapped quiz counts zero", () => {
+  const r = F.attainment([stu("S1", { 1: 9, 2: 9 })], O1, { CO1: [1, 2, 3] }, TOTALS, OPTS);
+  assert.strictEqual(r.rows[0].scores.CO1, 60);
+});
+
+test("score rounds to one decimal", () => {
+  const r = F.attainment([stu("S1", { 1: 2 })], O1, { CO1: [1, 2, 3] }, TOTALS, OPTS);
+  assert.strictEqual(r.rows[0].scores.CO1, 6.7);
+  assert.strictEqual(r.rows[0].reached.CO1, false);
+});
+
+test("unmapped CO is null, not zero", () => {
+  const r = F.attainment([stu("S1", { 1: 9 })], [{ id: "CO1", text: "x" }, { id: "CO2", text: "y" }], { CO1: [1], CO2: [] }, TOTALS, OPTS);
+  assert.strictEqual(r.rows[0].scores.CO2, null);
+  assert.strictEqual(r.rows[0].reached.CO2, null);
+  assert.strictEqual(r.summary.CO2.pct, null);
+  assert.strictEqual(r.summary.CO2.level, null);
+});
+
+test("class strength lowers the percentage", () => {
+  const r = F.attainment([stu("S1", { 1: 9 }), stu("S2", { 1: 7 })], O1, { CO1: [1] }, TOTALS, Object.assign({ classStrength: 4 }, OPTS));
+  assert.strictEqual(r.summary.CO1.counted, 4);
+  assert.strictEqual(r.summary.CO1.pct, 50);
+  assert.strictEqual(r.summary.CO1.level, 1);
+});
+
+test("reports duplicate student IDs", () => {
+  const r = F.attainment([stu("S1", { 1: 9 }), stu("S1", { 1: 1 }), stu("", { 1: 5 }, "Nobody")], O1, { CO1: [1] }, TOTALS, OPTS);
+  assert.strictEqual(r.rows.length, 2);
+  assert.strictEqual(r.rows[0].scores.CO1, 90, "first S1 file is kept");
+  assert.ok(r.problems.some((p) => p.includes("S1") && p.includes("more than once")));
+  assert.ok(r.problems.some((p) => p.includes("Nobody") && p.includes("no Student ID")));
+});
