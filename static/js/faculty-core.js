@@ -52,7 +52,58 @@
     };
   }
 
-  var api = { parseCsv: parseCsv, parseMarksFile: parseMarksFile };
+  // ---- Teacher outcomes and mapping --------------------------------------------------------------
+
+  var CO_LINE = /^\s*(?:co\s*(\d+)\s*[.):\-–]?|(\d+)\s*[.):\-–])\s*(.*)$/i;
+
+  function parseOutcomes(text) {
+    var out = [];
+    String(text).split(/\r?\n/).forEach(function (line) {
+      if (!line.trim()) return;
+      var m = CO_LINE.exec(line), n = out.length + 1, body = line;
+      if (m) { n = +(m[1] || m[2]); body = m[3]; }
+      out.push({ id: "CO" + n, text: body.replace(/^[\s.):\-–]+/, "").trim() });
+    });
+    return out;
+  }
+
+  var STOP = ("the and for with using given their its into from able will apply analyse analyze design compare " +
+    "understand explain construct prove use learn student students problems problem various concepts concept basic " +
+    "automata automaton").split(" ").reduce(function (o, w) { o[w] = 1; return o; }, {});
+  // Common abbreviations that stand for a longer topic word.
+  var ABBR = { dfa: "finite", nfa: "finite", pda: "pushdown", tm: "turing", cfg: "grammar", cfl: "context", re: "regular" };
+
+  function words(text) {
+    var out = {};
+    String(text || "").toLowerCase().split(/[^a-z]+/).forEach(function (w) {
+      if (ABBR[w]) w = ABBR[w];
+      if (w.length < 3 || STOP[w]) return;
+      out[w.replace(/s$/, "")] = 1;
+    });
+    return out;
+  }
+
+  function suggestMapping(outcomes, topics) {
+    var tw = topics.map(function (t) { return { num: t.num, w: words(t.title + " " + (t.keywords || "")) }; });
+    var map = {};
+    outcomes.forEach(function (o) {
+      var ow = words(o.text);
+      map[o.id] = tw.filter(function (t) {
+        for (var w in t.w) if (ow[w]) return true;
+        return false;
+      }).map(function (t) { return t.num; }).sort(function (a, b) { return a - b; });
+    });
+    return map;
+  }
+
+  function defaultMapping(topics) {
+    var map = {};
+    topics.forEach(function (t) { (map[t.co] = map[t.co] || []).push(t.num); });
+    return map;
+  }
+
+  var api = { parseCsv: parseCsv, parseMarksFile: parseMarksFile, parseOutcomes: parseOutcomes,
+    suggestMapping: suggestMapping, defaultMapping: defaultMapping };
   if (typeof window !== "undefined") window.Y2HLFaculty = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();

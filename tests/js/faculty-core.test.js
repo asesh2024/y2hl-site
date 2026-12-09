@@ -64,3 +64,43 @@ test("parses a CSV re-saved with LF and no BOM", () => {
   assert.strictEqual(r.best[1], 7);
   assert.strictEqual(r.check, "edited");
 });
+
+// ---- Task 3: teacher outcomes and suggested mapping ----
+
+const TOPICS = [
+  { num: 1, title: "Deterministic finite automata (DFA)", co: "CO1" },
+  { num: 2, title: "NFA and DFA–NFA equivalence", co: "CO1" },
+  { num: 3, title: "Regular expressions and finite automata", co: "CO1" },
+  { num: 14, title: "Pushdown automata", co: "CO3" },
+  { num: 21, title: "Turing machines: model and notation", co: "CO4" },
+];
+
+test("parses loose CO formats", () => {
+  const out = F.parseOutcomes("CO 1 - Design finite automata\n\n2. Build grammars  \nCO3) Pushdown automata\nTuring machines");
+  assert.deepStrictEqual(out.map((o) => o.id), ["CO1", "CO2", "CO3", "CO4"]);
+  assert.deepStrictEqual(out.map((o) => o.text), ["Design finite automata", "Build grammars", "Pushdown automata", "Turing machines"]);
+});
+
+test("parses CO1: style and keeps text that starts with a number", () => {
+  const out = F.parseOutcomes("CO1: Apply DFA\r\nco2 Analyse 2D grids");
+  assert.deepStrictEqual(out, [{ id: "CO1", text: "Apply DFA" }, { id: "CO2", text: "Analyse 2D grids" }]);
+});
+
+test("suggests by shared words", () => {
+  const m = F.suggestMapping(F.parseOutcomes("CO1: Design finite automata and regular expressions\nCO2: Pushdown automata"), TOPICS);
+  assert.deepStrictEqual(m.CO1, [1, 2, 3]);
+  assert.deepStrictEqual(m.CO2, [14]);
+});
+
+test("suggests from front-matter keywords too", () => {
+  const m = F.suggestMapping([{ id: "CO1", text: "String matching with KMP" }], [{ num: 9, title: "Pattern search", keywords: "kmp" }]);
+  assert.deepStrictEqual(m.CO1, [9]);
+});
+
+test("no overlap gives empty list", () => {
+  assert.deepStrictEqual(F.suggestMapping([{ id: "CO9", text: "Professional ethics" }], TOPICS), { CO9: [] });
+});
+
+test("default mapping mirrors Y2HL COs", () => {
+  assert.deepStrictEqual(F.defaultMapping([{ num: 1, co: "CO1" }, { num: 8, co: "CO2" }]), { CO1: [1], CO2: [8] });
+});
