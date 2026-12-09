@@ -82,7 +82,8 @@
   <script src="/static/js/search.js?v={{ asset_version }}"></script>
   <script src="/static/js/gadgets.js?v={{ asset_version }}"></script>
   {% if course or post or section in ("try", "books") %}<script src="/static/js/coderun.js?v={{ asset_version }}"></script>{% endif %}
-  {% if course and course.has_quizzes %}<script src="/static/js/quiz.js?v={{ asset_version }}"></script>{% endif %}
+  {% if course and course.has_quizzes %}<script src="/static/js/marks-check.js?v={{ asset_version }}"></script>
+  <script src="/static/js/quiz.js?v={{ asset_version }}"></script>{% endif %}
   {% if site.analytics_code %}
   {% if url == "/404.html" %}
   {# GitHub Pages serves this page at the missing address: count it as 404/<that address>. #}

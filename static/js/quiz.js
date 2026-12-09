@@ -298,6 +298,7 @@
     var text = lines.map(function (row) {
       return row.map(function (v) { v = String(v); return /[",\n]/.test(v) ? "\"" + v.replace(/"/g, "\"\"") + "\"" : v; }).join(",");
     }).join("\r\n");
+    if (window.Y2HLCheck) text = window.Y2HLCheck.appendCheck(text);
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["﻿" + text], { type: "text/csv" }));
     a.download = "marks-" + COURSE.split("/").pop() + (student.id ? "-" + student.id : "") + ".csv";
