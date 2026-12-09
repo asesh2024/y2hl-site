@@ -178,6 +178,8 @@ test("attainment sheet has weighted formula", () => {
   assert.match(a[5][7].f, /\$C\$3:\$G\$3/);
   assert.match(a[6][7].f, /C7:G7/);
   assert.strictEqual(a[6][2], "", "unmapped CO has a blank Y2HL level");
+  assert.strictEqual(a[5][7].v, 3, "formula carries a cached value so viewers that do not recalculate show it");
+  assert.strictEqual(a[6][7].v, "");
   assert.match(a[a.length - 1][0], /weighted average/);
 });
 
@@ -210,4 +212,18 @@ test("tf and nat answers render", () => {
   assert.strictEqual(rows[3][8], "b");
   assert.strictEqual(rows[3][5], "single", "type defaults to single");
   assert.strictEqual(rows[1][2], "", "unmapped topic has no teacher CO");
+});
+
+test("generic words like language and machine do not drive suggestions", () => {
+  const topics = [
+    { num: 6, title: "Moore machines", keywords: "" },
+    { num: 9, title: "Pumping lemma for regular languages", keywords: "" },
+    { num: 12, title: "Simplification of CFGs", keywords: "" },
+    { num: 21, title: "Turing machines: model and notation", keywords: "tm" },
+    { num: 24, title: "Recursive and recursively enumerable languages", keywords: "re" },
+  ];
+  const m = F.suggestMapping(F.parseOutcomes("CO1: Build Turing machines\nCO2: Regular expressions for a language\nCO3: Simplify context-free grammars"), topics);
+  assert.deepStrictEqual(m.CO1, [21], "Moore machines is not a Turing machine topic");
+  assert.deepStrictEqual(m.CO2, [9], "'re' (recursively enumerable) is not 'regular'");
+  assert.deepStrictEqual(m.CO3, [12], "plural abbreviation CFGs means grammar");
 });

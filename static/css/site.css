@@ -509,6 +509,30 @@ figure.dot g.node:has(> :is(ellipse, polygon, path):not([fill="none"])) text:not
 .search-snip { display: block; margin-top: 2px; color: var(--muted); font-size: .88rem; line-height: 1.45; }
 .search-hit mark { background: var(--fill); color: inherit; border-radius: 3px; box-shadow: inset 0 -2px 0 var(--fill-line); }
 
+/* Faculty kit */
+.faculty-page h2 { font-size: 1.2rem; margin: 28px 0 8px; }
+.fk-section { margin-bottom: 28px; }
+.fk-outcomes { width: 100%; font: .95rem/1.5 var(--mono, monospace); padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.fk-buttons { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.fk-grid, .fk-results { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.fk-grid th, .fk-grid td, .fk-results th, .fk-results td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.fk-grid thead th { position: sticky; top: 0; background: var(--surface); }
+.fk-grid .fk-cell, .fk-grid thead th + th { text-align: center; }
+.fk-grid .wk { display: inline-block; min-width: 1.8em; font-weight: 700; color: var(--muted); }
+.fk-results .fk-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fk-results .fk-reached { font-weight: 600; }
+.fk-results .fk-flag { color: #b45309; font-weight: 600; }
+.fk-results tfoot th, .fk-results tfoot td { border-top: 2px solid var(--line); font-weight: 600; }
+.fk-targets { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.fk-targets label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; font-weight: 600; color: var(--muted); }
+.fk-targets input { font: inherit; font-size: 1rem; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.fk-targets small { font-weight: 400; }
+.fk-drop { padding: 26px; border: 2px dashed var(--line); border-radius: var(--radius); text-align: center; cursor: pointer; background: var(--surface); }
+.fk-drop.over, .fk-drop:hover, .fk-drop:focus-visible { border-color: var(--fill-line); background: var(--fill); }
+.fk-index { list-style: none; padding: 0; }
+.fk-index li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.fk-bank-sheet { display: none; }
+
 @media print {
   .study-open, .study-panel, .flash-bar, .flash-section, .site-header, .site-footer, .course-nav, .pager, .mark-done, .copy-btn, .py-bar, .py-input, .py-output, .theme-toggle, .marks-actions, .marks-student .muted, .notice { display: none !important; }
   .print-only { display: block; }
@@ -516,4 +540,11 @@ figure.dot g.node:has(> :is(ellipse, polygon, path):not([fill="none"])) text:not
   .course-layout { display: block; }
   body { background: #fff; color: #000; }
   .table-wrap { overflow: visible; }
+  body.fk-print-results .faculty-page > *:not(.fk-section):not(h1), body.fk-print-results .fk-section, body.fk-print-results .no-print { display: none !important; }
+  body.fk-print-results .fk-section:has([data-fk-results]) { display: block !important; }
+  body.fk-print-results .fk-section:has([data-fk-results]) > :not(h2):not([data-fk-results]) { display: none !important; }
+  body.fk-print-bank main { display: none !important; }
+  body.fk-print-bank .fk-bank-sheet { display: block; }
+  .fk-bank-sheet li { break-inside: avoid; margin-bottom: 10px; }
+  .fk-bank-sheet p { margin: 2px 0; }
 }

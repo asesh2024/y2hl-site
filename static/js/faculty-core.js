@@ -69,16 +69,19 @@
 
   var STOP = ("the and for with using given their its into from able will apply analyse analyze design compare " +
     "understand explain construct prove use learn student students problems problem various concepts concept basic " +
-    "automata automaton").split(" ").reduce(function (o, w) { o[w] = 1; return o; }, {});
+    "automata automaton language languages machine machines").split(" ").reduce(function (o, w) { o[w] = 1; return o; }, {});
   // Common abbreviations that stand for a longer topic word.
-  var ABBR = { dfa: "finite", nfa: "finite", pda: "pushdown", tm: "turing", cfg: "grammar", cfl: "context", re: "regular" };
+  // "re" is left out on purpose: in TOC it means recursively enumerable, not regular.
+  var ABBR = { dfa: "finite", nfa: "finite", pda: "pushdown", tm: "turing", cfg: "grammar", cfl: "context", regex: "regular" };
 
   function words(text) {
     var out = {};
     String(text || "").toLowerCase().split(/[^a-z]+/).forEach(function (w) {
+      if (STOP[w]) return;
+      w = w.replace(/s$/, "");
       if (ABBR[w]) w = ABBR[w];
       if (w.length < 3 || STOP[w]) return;
-      out[w.replace(/s$/, "")] = 1;
+      out[w] = 1;
     });
     return out;
   }
@@ -171,9 +174,11 @@
     var a = [["CO attainment"], [], ["Weight", "", 1, "", "", "", ""], [],
       ["CO", "Outcome", "Y2HL quizzes (level)", "Mid-sem (level)", "End-sem (level)", "Lab (level)", "Skill / other (level)", "Final attainment"]];
     outcomes.forEach(function (o, i) {
-      var r = 6 + i, rng = "C" + r + ":G" + r;
-      a.push([o.id, o.text, blank(result.summary[o.id].level), "", "", "", "",
-        { f: "IFERROR(SUMPRODUCT(" + rng + ",$C$3:$G$3)/SUMPRODUCT(--(" + rng + "<>\"\"),$C$3:$G$3),\"\")" }]);
+      var r = 6 + i, rng = "C" + r + ":G" + r, level = blank(result.summary[o.id].level);
+      // v is the value before the teacher adds other assessments (only the Y2HL weight is set), so a
+      // viewer that does not recalculate on open still shows the right number.
+      a.push([o.id, o.text, level, "", "", "", "",
+        { f: "IFERROR(SUMPRODUCT(" + rng + ",$C$3:$G$3)/SUMPRODUCT(--(" + rng + "<>\"\"),$C$3:$G$3),\"\")", v: level }]);
     });
     a.push([]);
     a.push(["Enter each component's level (0–3) and its weight in row 3. Final attainment is the weighted average of the levels you fill in."]);
