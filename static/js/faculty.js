@@ -193,7 +193,9 @@
   // ---- 3. Files and results ---------------------------------------------------------------------------
 
   function addFiles(list) {
-    var files = Array.prototype.slice.call(list).filter(function (f) { return /\.csv$/i.test(f.name); });
+    // Every file is read and checked, so a wrong file (say, a marks file re-saved as .xlsx) is listed
+    // under "Not used" instead of silently skipped.
+    var files = Array.prototype.slice.call(list);
     Promise.all(files.map(function (f) {
       return readText(f).then(function (text) {
         var r = text === null ? { ok: false, error: "Could not read the file." } : F.parseMarksFile(text, data.course);
