@@ -161,3 +161,53 @@ test("reports duplicate student IDs", () => {
   assert.ok(r.problems.some((p) => p.includes("S1") && p.includes("more than once")));
   assert.ok(r.problems.some((p) => p.includes("Nobody") && p.includes("no Student ID")));
 });
+
+// ---- Task 5: spreadsheet and question bank data ----
+
+const O2 = [{ id: "CO1", text: "Finite automata" }, { id: "CO2", text: "Grammars" }];
+
+test("attainment sheet has weighted formula", () => {
+  const res = F.attainment([stu("S1", { 1: 8 })], O2, { CO1: [1], CO2: [] }, TOTALS, OPTS);
+  const { attainment: a } = F.attainmentSheets(res, O2, OPTS);
+  assert.strictEqual(a[0][0], "CO attainment");
+  assert.strictEqual(a[2][0], "Weight");
+  assert.strictEqual(a[2][2], 1);
+  assert.deepStrictEqual(a[4], ["CO", "Outcome", "Y2HL quizzes (level)", "Mid-sem (level)", "End-sem (level)", "Lab (level)", "Skill / other (level)", "Final attainment"]);
+  assert.deepStrictEqual(a[5].slice(0, 3), ["CO1", "Finite automata", 3]);
+  assert.match(a[5][7].f, /C6:G6/);
+  assert.match(a[5][7].f, /\$C\$3:\$G\$3/);
+  assert.match(a[6][7].f, /C7:G7/);
+  assert.strictEqual(a[6][2], "", "unmapped CO has a blank Y2HL level");
+  assert.match(a[a.length - 1][0], /weighted average/);
+});
+
+test("y2hl sheet lists students then summary", () => {
+  const res = F.attainment([stu("S1", { 1: 8 }), Object.assign(stu("S2", { 1: 2 }), { check: "edited" })], O2, { CO1: [1], CO2: [] }, TOTALS, OPTS);
+  const { y2hl } = F.attainmentSheets(res, O2, OPTS);
+  assert.deepStrictEqual(y2hl[0], ["Student ID", "Name", "Check", "CO1", "CO2"]);
+  assert.deepStrictEqual(y2hl[1], ["S1", "Student S1", "ok", 80, ""]);
+  assert.strictEqual(y2hl[2][2], "edited after download");
+  assert.deepStrictEqual(y2hl[y2hl.length - 3], ["Reached target", "", "", 1, ""]);
+  assert.deepStrictEqual(y2hl[y2hl.length - 2], ["% of students", "", "", 50, ""]);
+  assert.deepStrictEqual(y2hl[y2hl.length - 1], ["Level", "", "", 1, ""]);
+});
+
+test("question bank strips html and maps COs", () => {
+  const rows = F.questionBankRows([{ topic: 1, co: "CO1", kind: "quiz", q: "<strong>not</strong> a part &amp; more", type: "multi",
+    options: ["<code>01</code>", "10"], answer: [0], explain: "<p>Because</p>" }], { CO1: [1], CO3: [1, 2] }, { CO1: "Apply" });
+  assert.deepStrictEqual(rows[0], ["Topic", "Y2HL CO", "Your CO(s)", "Bloom level", "Kind", "Type", "Question", "Options", "Answer", "Explanation"]);
+  assert.deepStrictEqual(rows[1], [1, "CO1", "CO1, CO3", "Apply", "quiz", "multi", "not a part & more", "01 | 10", "01", "Because"]);
+});
+
+test("tf and nat answers render", () => {
+  const rows = F.questionBankRows([
+    { topic: 2, co: "CO1", kind: "quiz", q: "T?", type: "tf", answer: 1, explain: "e" },
+    { topic: 2, co: "CO1", kind: "gate", q: "N?", type: "nat", answer: 3.5, explain: "e" },
+    { topic: 2, co: "CO1", kind: "quiz", q: "S?", options: ["a", "b"], answer: 1, explain: "e" },
+  ], {}, {});
+  assert.strictEqual(rows[1][8], "False");
+  assert.strictEqual(rows[2][8], "3.5");
+  assert.strictEqual(rows[3][8], "b");
+  assert.strictEqual(rows[3][5], "single", "type defaults to single");
+  assert.strictEqual(rows[1][2], "", "unmapped topic has no teacher CO");
+});

@@ -149,8 +149,64 @@
     return { rows: rows, summary: summary, problems: problems };
   }
 
+  // ---- Spreadsheets -------------------------------------------------------------------------------
+
+  var CHECK_LABEL = { ok: "ok", edited: "edited after download", none: "no check (older file)" };
+  function blank(v) { return v === null || v === undefined ? "" : v; }
+
+  function attainmentSheets(result, outcomes) {
+    var ids = outcomes.map(function (o) { return o.id; });
+    var y2hl = [["Student ID", "Name", "Check"].concat(ids)];
+    result.rows.forEach(function (r) {
+      y2hl.push([r.id, r.name, CHECK_LABEL[r.check] || r.check].concat(ids.map(function (id) { return blank(r.scores[id]); })));
+    });
+    y2hl.push([]);
+    [["Reached target", "reached"], ["% of students", "pct"], ["Level", "level"]].forEach(function (p) {
+      y2hl.push([p[0], "", ""].concat(ids.map(function (id) {
+        var s = result.summary[id];
+        return s.pct === null ? "" : s[p[1]];
+      })));
+    });
+
+    var a = [["CO attainment"], [], ["Weight", "", 1, "", "", "", ""], [],
+      ["CO", "Outcome", "Y2HL quizzes (level)", "Mid-sem (level)", "End-sem (level)", "Lab (level)", "Skill / other (level)", "Final attainment"]];
+    outcomes.forEach(function (o, i) {
+      var r = 6 + i, rng = "C" + r + ":G" + r;
+      a.push([o.id, o.text, blank(result.summary[o.id].level), "", "", "", "",
+        { f: "IFERROR(SUMPRODUCT(" + rng + ",$C$3:$G$3)/SUMPRODUCT(--(" + rng + "<>\"\"),$C$3:$G$3),\"\")" }]);
+    });
+    a.push([]);
+    a.push(["Enter each component's level (0–3) and its weight in row 3. Final attainment is the weighted average of the levels you fill in."]);
+    return { y2hl: y2hl, attainment: a };
+  }
+
+  var ENT = { "&lt;": "<", "&gt;": ">", "&amp;": "&", "&quot;": "\"", "&#39;": "'" };
+  function plain(html) {
+    return String(html === undefined ? "" : html).replace(/<[^>]*>/g, "")
+      .replace(/&(lt|gt|amp|quot|#39);/g, function (e) { return ENT[e]; }).replace(/\s+/g, " ").trim();
+  }
+
+  function answerText(q) {
+    var type = q.type || "single";
+    if (type === "tf") return q.answer === 0 ? "True" : "False";
+    if (type === "nat") return String(q.answer);
+    var idx = Array.isArray(q.answer) ? q.answer : [q.answer];
+    return idx.map(function (i) { return plain((q.options || [])[i]); }).join(" | ");
+  }
+
+  function questionBankRows(questions, mapping, outcomeLevels) {
+    var rows = [["Topic", "Y2HL CO", "Your CO(s)", "Bloom level", "Kind", "Type", "Question", "Options", "Answer", "Explanation"]];
+    questions.forEach(function (q) {
+      var cos = Object.keys(mapping).filter(function (id) { return (mapping[id] || []).indexOf(q.topic) >= 0; });
+      rows.push([q.topic, q.co, cos.join(", "), (outcomeLevels || {})[q.co] || "", q.kind, q.type || "single", plain(q.q),
+        (q.options || []).map(plain).join(" | "), answerText(q), plain(q.explain)]);
+    });
+    return rows;
+  }
+
   var api = { parseCsv: parseCsv, parseMarksFile: parseMarksFile, parseOutcomes: parseOutcomes,
-    suggestMapping: suggestMapping, defaultMapping: defaultMapping, levelFor: levelFor, attainment: attainment };
+    suggestMapping: suggestMapping, defaultMapping: defaultMapping, levelFor: levelFor, attainment: attainment,
+    attainmentSheets: attainmentSheets, questionBankRows: questionBankRows };
   if (typeof window !== "undefined") window.Y2HLFaculty = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();
