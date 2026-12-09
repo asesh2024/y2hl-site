@@ -8,6 +8,7 @@
         <li><a href="{{ course.base }}{% if slug != 'overview' %}{{ slug }}.html{% endif %}"{% if current == slug %} aria-current="page"{% endif %}>{{ course.guide_titles[slug] }}</a></li>
         {% endfor %}
         {% if course.has_quizzes %}<li><a href="{{ course.base }}marks.html"{% if current == 'marks' %} aria-current="page"{% endif %}>My marks</a></li>{% endif %}
+        {% if course.faculty_kit and course.has_quizzes %}<li><a href="{{ course.base }}faculty.html"{% if current == 'faculty' %} aria-current="page"{% endif %}>For teachers</a></li>{% endif %}
       </ul>
       {% for co, label in course.outcomes.items() %}
       <p class="nav-group"><span class="co co-{{ co|lower }}">{{ co }}</span> {{ label }}</p>

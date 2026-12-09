@@ -22,6 +22,8 @@
   "secondary_link": {"href": "how-to-study.html", "label": "How to study this course"},
   "pass_percent": 60,
   "co_test_size": 20,
+  "faculty_kit": true,
+  "outcome_levels": {"CO1": "Apply", "CO2": "Analyse", "CO3": "Analyse", "CO4": "Analyse"},
   "guide_pages": ["overview", "how-to-study", "workbook"],
   "guide_titles": {
     "overview": "Overview",

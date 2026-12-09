@@ -224,6 +224,26 @@ def quiz_json(questions):
     return json.dumps(questions, ensure_ascii=False).replace("</", "<\\/")
 
 
+def faculty_data(course):
+    """Course data for the faculty kit page: outcomes, topics with quiz sizes, and every question."""
+    topics, questions = [], []
+    for w in course["weeks"]:
+        if "quiz" not in w:
+            continue
+        topics.append({"num": w["num"], "title": w["meta"]["title"], "co": w["meta"]["co"],
+                       "keywords": w["meta"].get("keywords", ""), "total": len(w["quiz"])})
+        for kind in ("quiz", "gate"):
+            for q in w.get(kind, []):
+                item = {"topic": w["num"], "co": w["meta"]["co"], "kind": kind, "q": q["q"],
+                        "type": q.get("type", "single"), "answer": q["answer"], "explain": q.get("explain", "")}
+                if item["type"] in ("single", "multi"):
+                    item["options"] = q.get("options", [])
+                questions.append(item)
+    return {"course": course["title"], "short": course["short"], "pass_percent": course.get("pass_percent", 60),
+            "outcomes": course["outcomes"], "outcome_levels": course.get("outcome_levels", {}),
+            "topics": topics, "questions": questions}
+
+
 def load_course(folder):
     course = json.loads((folder / "course.json").read_text(encoding="utf-8"))
     course["base"] = f"/courses/{folder.name}/"
@@ -329,6 +349,15 @@ def build():
             write(f"{root}/marks.html", "marks.html", course=course, marks=quiz_json(marks), current="marks",
                   page={"title": f"My marks: {course['short']}",
                         "description": "Your quiz and CO test marks for this course, saved in this browser."})
+        if course.get("faculty_kit") and course["has_quizzes"]:
+            write(f"{root}/faculty.html", "faculty.html", course=course, data=quiz_json(faculty_data(course)),
+                  current="faculty", page={"title": f"For teachers: {course['short']}",
+                                           "description": f"Map {course['title']} to your own course outcomes and "
+                                                          "work out CO attainment from your students' marks."})
+
+    write("faculty/index.html", "faculty_index.html", courses=[c for c in courses if c.get("faculty_kit") and c["has_quizzes"]],
+          page={"title": "For teachers", "description": "Free kits for teachers: map Y2HL courses to your own course "
+                                                       "outcomes and work out CO attainment for your course file."})
 
     write("404.html", "404.html", page={"title": "Page not found", "description": ""})
 

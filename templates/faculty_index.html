@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap">
+  <h1>For teachers</h1>
+  <p class="lead">Teaching one of these courses at your own college? Each kit lets you map the course to your own course outcomes, load your students' quiz marks, and work out CO attainment for your course file. It is free, needs no account, and your students' marks never leave your browser.</p>
+  {% if courses %}
+  <ul class="fk-index">
+    {% for c in courses %}
+    <li><a href="{{ c.base }}faculty.html"><strong>{{ c.title }}</strong></a> <span class="muted">· {{ c.outcomes|length }} course outcomes · {{ c.weeks|length }} topics</span></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>Kits are on their way.</p>
+  {% endif %}
+</div>
+{% endblock %}

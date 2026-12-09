@@ -50,7 +50,7 @@
     </div>
     {% endfor %}
   </div>
-  {% if course.has_quizzes %}<p class="marks-link"><a class="btn" href="{{ course.base }}marks.html">See my marks →</a></p>{% endif %}
+  {% if course.has_quizzes %}<p class="marks-link"><a class="btn" href="{{ course.base }}marks.html">See my marks →</a>{% if course.faculty_kit %} <a class="btn" href="{{ course.base }}faculty.html">For teachers →</a>{% endif %}</p>{% endif %}
 </section>
 
 <section class="wrap section">

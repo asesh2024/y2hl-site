@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap course-layout">
+  {% include "_course_nav.html" %}
+  <article class="course-main faculty-page" data-faculty>
+    <script type="application/json" id="faculty-data">{{ data | safe }}</script>
+    <p class="crumbs"><a href="/courses/">Courses</a> / <a href="{{ course.base }}">{{ course.short }}</a> / For teachers</p>
+    <h1>For teachers: {{ course.title }}</h1>
+    <p class="lead">Teach {{ course.title }} with this site, and get course-outcome (CO) attainment for <em>your own</em> course outcomes from your students' quiz marks, ready for your course file.</p>
+
+    <section class="fk-section">
+      <h2>What this kit gives you</h2>
+      <ol>
+        <li>Map the {{ course.weeks|length }} topics of this course to your own course outcomes.</li>
+        <li>Load the marks files your students download from their <a href="{{ course.base }}marks.html">My marks</a> page, and see attainment for each of your COs.</li>
+        <li>Download an attainment spreadsheet with columns for your own mid-sem, end-sem, lab and skill marks, and the question bank tagged to your COs.</li>
+      </ol>
+      <p class="notice">Please keep in mind: marks are self-reported by students from their own browser, and this kit covers the theory and tutorial part of your course only. Files are read in your browser and never uploaded anywhere. For evidence that matters, have students take the quizzes in a supervised lab session and download their marks file there.</p>
+    </section>
+
+    <section class="fk-section">
+      <h2>1. Your course outcomes</h2>
+      <p>Paste your course outcomes from your syllabus, one per line, for example <code>CO1: Design finite automata for regular languages</code>. This course's own outcomes are filled in to start with.</p>
+      <div data-fk-outcomes></div>
+      <div data-fk-grid></div>
+    </section>
+
+    <section class="fk-section">
+      <h2>2. Targets</h2>
+      <div data-fk-targets></div>
+    </section>
+
+    <section class="fk-section">
+      <h2>3. Class attainment</h2>
+      <p>Ask each student to open <a href="{{ course.base }}marks.html">My marks</a>, enter their name and student ID, and click <strong>Download CSV</strong>. Collect the files and load them all here at once.</p>
+      <div data-fk-files></div>
+      <div data-fk-results></div>
+    </section>
+
+    <section class="fk-section">
+      <h2>4. Downloads</h2>
+      <div data-fk-downloads></div>
+    </section>
+    <noscript><p>This page needs JavaScript turned on.</p></noscript>
+  </article>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/js/marks-check.js?v={{ asset_version }}"></script>
+  <script src="/static/js/faculty-core.js?v={{ asset_version }}"></script>
+  <script src="/static/js/vendor/xlsx.full.min.js?v={{ asset_version }}"></script>
+  <script src="/static/js/faculty.js?v={{ asset_version }}"></script>
+{% endblock %}
