@@ -316,6 +316,10 @@ def build():
     qc_meta, qc_html, _ = read_page(CONTENT / "qc-practice.md")
     write("books/qc-practice/index.html", "page.html", page=qc_meta, body=qc_html, section="books")
 
+    # Java 25 notes, sent to viewers who comment JAVA25 on the reel. No Run buttons: the in-browser Java is older.
+    java_meta, java_html, _ = read_page(CONTENT / "java25.md")
+    write("java25/index.html", "page.html", page=java_meta, body=java_html, section="java25")
+
     write("courses/index.html", "courses.html", courses=courses,
           page={"title": "Courses", "description": "Free, open course materials for students at any university."})
 
