@@ -320,6 +320,10 @@ def build():
     java_meta, java_html, _ = read_page(CONTENT / "java25.md")
     write("java25/index.html", "page.html", page=java_meta, body=java_html, section="java25")
 
+    # Java OOP notes, sent to viewers who comment OOPS on the 10-minute OOP video.
+    oops_meta, oops_html, _ = read_page(CONTENT / "oops.md")
+    write("oops/index.html", "page.html", page=oops_meta, body=oops_html, section="oops")
+
     write("courses/index.html", "courses.html", courses=courses,
           page={"title": "Courses", "description": "Free, open course materials for students at any university."})
 
