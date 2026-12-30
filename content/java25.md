@@ -2,6 +2,7 @@
 title: "Java 25 notes: all 18 changes, explained simply"
 description: "Every new feature in Java 25 (JDK 25 LTS) in one page: what changed, why it matters, short code examples and interview questions with answers."
 translate: true
+quiz_name: "Java 25 quiz"
 ---
 
 <p class="lead">You commented <strong translate="no">JAVA25</strong>, so here are the notes. Java 25 has <strong>18 official features</strong> (called JEPs). They're all here, starting with the ones you'll use and get asked about most.</p>
@@ -69,6 +70,11 @@ The compiler wrote a `final` class for you, named after the file. Because `main`
 - `IO` is a new class in `java.lang`, so it needs no import. It has `print`, `println` and `readln`.
 - A compact file imports everything in `java.base` for you, so `List`, `Map` and streams work without imports.
 - Your code can't refer to the hidden class by name. When a program grows, write the class yourself as usual.
+
+<div class="next-strip">
+<p><strong>Try this next</strong></p>
+<p><a class="btn primary" href="/oops/" data-goatcounter-click="strip-java25-oops">▶ Run Java in your browser</a> <a class="btn" href="#quiz" data-goatcounter-click="strip-java25-quiz">Take the 5-question quiz</a></p>
+</div>
 
 #### 2. Module import declarations
 
@@ -348,6 +354,8 @@ These arrived in Java 22, 23 and 24, so they'll be new to you if you go straight
 | Quantum-resistant cryptography | 24 | ML-KEM and ML-DSA |
 | Security Manager disabled | 24 | It can no longer be switched on |
 
+<!-- quiz -->
+
 ### Interview questions
 
 **Q1. Does Java 25 still need a class?**
@@ -416,4 +424,6 @@ For these features it should say 25 or higher. The official list, with every det
 
 ---
 
-**Keep going, free:** build a Smart Parking System in Java, one design idea a week, in the [Advanced Object-Oriented Programming course](/courses/aoop/). For more Java interview questions, follow [@y2hl.orbit on Instagram](https://www.instagram.com/y2hl.orbit/).
+<!-- next -->
+
+More notes: [Java OOP, 4 pillars with one payment app](/oops/). For more Java interview questions, follow [@y2hl.orbit on Instagram](https://www.instagram.com/y2hl.orbit/).

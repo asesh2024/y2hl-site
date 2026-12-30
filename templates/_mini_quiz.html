@@ -1,0 +1,24 @@
+{# A short quiz marked as you tap, for notes pages. Replaces a "<!-- quiz -->" line; questions come from a JSON list. #}
+<section class="mini-quiz" id="quiz" data-name="{{ page.quiz_name }}" data-share="{{ site.url }}{{ url }}">
+  <h3>{{ page.quiz_name }}: are you interview-ready?</h3>
+  <p>{{ quiz | length }} questions, about a minute. Tap an answer to check it.</p>
+  <noscript><p>The quiz needs JavaScript turned on.</p></noscript>
+  {% for item in quiz %}
+  <fieldset class="quiz-q" data-answer="{{ item.answer }}">
+    <legend>{{ loop.index }}. {{ item.q | safe }}</legend>
+    <div class="quiz-options">
+      {% for option in item.options %}<button type="button" class="quiz-opt">{{ option | safe }}</button>{% endfor %}
+    </div>
+    <div class="quiz-explain" role="status"><strong class="mini-verdict"></strong> <span>{{ item.why | safe }}</span></div>
+  </fieldset>
+  {% endfor %}
+  <div class="quiz-result mini-result" role="status" hidden>
+    <p class="quiz-score"><b translate="no"></b></p>
+    <p class="mini-message"></p>
+    <div class="quiz-result-actions">
+      <a class="btn primary mini-share" href="https://wa.me/" target="_blank" rel="noopener">Challenge a friend on WhatsApp</a>
+      <button type="button" class="btn mini-again">Try again</button>
+    </div>
+  </div>
+</section>
+<script src="/static/js/mini-quiz.js?v={{ asset_version }}" defer></script>

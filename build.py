@@ -339,7 +339,8 @@ def build():
 
     # Java 25 notes, sent to viewers who comment JAVA25 on the reel. No Run buttons: the in-browser Java is older.
     java_meta, java_html, _ = read_page(CONTENT / "java25.md")
-    write("java25/index.html", "page.html", page=java_meta, body=java_html, section="java25")
+    write("java25/index.html", "page.html", page=java_meta, body=java_html, section="java25",
+          quiz=json.loads((CONTENT / "java25-quiz.json").read_text(encoding="utf-8")))
 
     # Java OOP notes, sent to viewers who comment OOPS on the 10-minute OOP video.
     oops_meta, oops_html, _ = read_page(CONTENT / "oops.md")

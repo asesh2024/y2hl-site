@@ -104,6 +104,18 @@ code, pre { font-family: var(--mono); font-size: .88em; }
 .translate select { font: inherit; font-size: 1rem; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); max-width: 100%; }
 .translate .translate-note { flex-basis: 100%; margin: 0; color: var(--muted); font-size: .88rem; }
 .translate .translate-note:empty { display: none; }
+/* Notes pages: an early invitation to do something else, a tap-to-check quiz, and cards at the end. */
+.next-strip { margin: 28px 0; padding: 16px 18px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent-soft); }
+.next-strip p { margin: 0; }
+.next-strip p + p { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.mini-quiz { margin: 40px 0; scroll-margin-top: 110px; }
+.mini-quiz button.quiz-opt { width: 100%; background: var(--surface); color: var(--ink); font: inherit; text-align: left; display: block; }
+.mini-quiz button.quiz-opt:disabled { cursor: default; opacity: 1; }
+.mini-quiz button.quiz-opt.is-answer { background: var(--accent-soft); }
+.mini-result[hidden] { display: none; }
+.next-cards { margin: 32px 0 24px; }
+.next-cards .post-card h3 { margin-top: 4px; padding: 0; border: 0; font-size: 1.1rem; }
+.next-strip .btn, .mini-result .btn { display: inline-block; }   /* flex would drop the spaces around protected words */
 /* Translated page: our picker names Google and switches back to English, so its bar isn't needed over the header.
    Google also drops the spaces beside words we keep in English. */
 body > .skiptranslate { display: none; }

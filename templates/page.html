@@ -7,7 +7,12 @@
 </section>
 <article class="wrap narrow prose section">
   {% if page.translate %}{% include "_translate.html" %}{% endif %}
-  {% set html = (body | keep_english) if page.translate else body %}
+  {# "<!-- quiz -->" and "<!-- next -->" lines are replaced by a short quiz and the what-next cards. #}
+  {% set quiz_box %}{% if quiz %}{% include "_mini_quiz.html" %}{% endif %}{% endset %}
+  {% set next_box %}{% include "_next_cards.html" %}{% endset %}
+  {# str.replace, not the replace filter: the filter would escape the whole page. #}
+  {% set html = body.replace("<!-- quiz -->", quiz_box).replace("<!-- next -->", next_box) %}
+  {% set html = (html | keep_english) if page.translate else html %}
   {# A "<!-- books -->" line in the Markdown is replaced by the books from site.json. #}
   {% set parts = html.split("<!-- books -->", 1) %}
   {{ parts[0] | safe }}

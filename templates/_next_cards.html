@@ -1,0 +1,16 @@
+{# Where to go after the notes. Replaces a "<!-- next -->" line. Clicks are counted as next-<page>-<card>. #}
+<section class="next-cards" aria-label="What to do next">
+  <h3>What would you like to do next?</h3>
+  <div class="post-cards">
+    {% for id, tag, title, text, href in [
+      ("aoop", "Build", "A Smart Parking System in Java", "One project, one design idea a week. Free, and something real to show in interviews.", "/courses/aoop/"),
+      ("challenge", "Puzzle", "Find the bug that raises no error", "The program runs, but its answer is wrong. Find out why, and fix it on the page. (In Python.)", "/blog/challenge-01-wrong-question.html"),
+      ("interview", "Interview", "“Tell me about your project”", "Six questions every engineering student should be able to answer.", "/blog/tell-me-about-your-project.html")] %}
+    <a class="post-card" href="{{ href }}" data-goatcounter-click="next-{{ section }}-{{ id }}" data-goatcounter-title="Next step: {{ title }}">
+      <span class="tag">{{ tag }}</span>
+      <h3>{{ title }}</h3>
+      <p>{{ text }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>

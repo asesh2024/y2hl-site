@@ -1,0 +1,32 @@
+[
+  {
+    "q": "You compile a file that has only <code>void main() { ... }</code>. What does the compiler create?",
+    "options": ["No class at all", "A <code>final</code> class named after the file", "A class called <code>Main</code>", "An interface"],
+    "answer": 1,
+    "why": "The class is hidden, not gone. Run <code>javap</code> on the compiled file and you'll see it."
+  },
+  {
+    "q": "In Java 25, which of these can you do <strong>before</strong> <code>super(...)</code>?",
+    "options": ["Call one of the object's own methods", "Pass <code>this</code> to another method", "Read a field of the parent class", "Check an argument and throw an exception"],
+    "answer": 3,
+    "why": "You can check arguments and assign your own fields. You can't use the object until <code>super(...)</code> has run."
+  },
+  {
+    "q": "Every method you call needs to read the logged-in user's name. They must not change it, and it should end automatically. What fits best?",
+    "options": ["<code>ScopedValue</code>", "<code>ThreadLocal</code>", "A <code>public static</code> variable", "<code>StableValue</code>"],
+    "answer": 0,
+    "why": "The methods that read a scoped value can't change it, and it ends when its block ends. A <code>ThreadLocal</code> can be changed at any time, and you must remember to remove it."
+  },
+  {
+    "q": "What is the status of structured concurrency in Java 25?",
+    "options": ["Final, so it's ready for real projects", "Removed", "Preview, so it needs <code>--enable-preview</code>", "Experimental, and Linux only"],
+    "answer": 2,
+    "why": "It's the fifth preview. Previews can still change, so learn it now but don't ship it yet."
+  },
+  {
+    "q": "How do you get the smaller 8-byte object headers in Java 25?",
+    "options": ["They're always on", "Add <code>-XX:+UseCompactObjectHeaders</code> when you run the program", "Rewrite your classes as records", "Add <code>import module java.base;</code>"],
+    "answer": 1,
+    "why": "It's ready to use in Java 25 but off by default. You switch it on with that option, without changing any code."
+  }
+]

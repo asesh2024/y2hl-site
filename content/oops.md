@@ -52,6 +52,11 @@ public class Users {
 
 It prints `Riya has 1000`, then `Aman has 2500`. One class, two objects, and each object has its own data.
 
+<div class="next-strip">
+<p><strong>Interview coming up?</strong></p>
+<p><a class="btn primary" href="/java25/#quiz" data-goatcounter-click="strip-oops-quiz">Take the Java 25 quiz</a> <a class="btn" href="/java25/" data-goatcounter-click="strip-oops-java25">What's new in Java 25?</a></p>
+</div>
+
 <h3 id="encapsulation">Pillar 1: Encapsulation</h3>
 
 **The problem.** This one line is the mistake from the video:
@@ -446,4 +451,6 @@ checkout(new NetBankingPayment(), 900);
 
 ---
 
-**Keep going, free:** build a Smart Parking System in Java, one design idea a week, in the [Advanced Object-Oriented Programming course](/courses/aoop/). More notes: [Java 25, all 18 changes](/java25/).
+<!-- next -->
+
+More notes: [Java 25, all 18 changes](/java25/). For more Java interview questions, follow [@y2hl.orbit on Instagram](https://www.instagram.com/y2hl.orbit/).
