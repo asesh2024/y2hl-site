@@ -1,9 +1,10 @@
 ---
 title: "Java 25 notes: all 18 changes, explained simply"
 description: "Every new feature in Java 25 (JDK 25 LTS) in one page: what changed, why it matters, short code examples and interview questions with answers."
+translate: true
 ---
 
-<p class="lead">You commented <strong>JAVA25</strong>, so here are the notes. Java 25 has <strong>18 official features</strong> (called JEPs). They're all here, starting with the ones you'll use and get asked about most.</p>
+<p class="lead">You commented <strong translate="no">JAVA25</strong>, so here are the notes. Java 25 has <strong>18 official features</strong> (called JEPs). They're all here, starting with the ones you'll use and get asked about most.</p>
 
 **Java 25 in three lines**
 

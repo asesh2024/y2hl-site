@@ -71,7 +71,7 @@ All the course material here is free. If it has helped you and you'd like to sup
 
 ### Privacy
 
-This site counts visits with [GoatCounter](https://www.goatcounter.com/), which uses no cookies and doesn't track you across other websites. It shows me totals, such as which pages are read, where visitors came from, and how many pages had a program run on them. Your quiz marks, flashcards and study streak stay in your own browser. If you comment on a blog post, your comment is stored publicly on GitHub.
+This site counts visits with [GoatCounter](https://www.goatcounter.com/), which uses no cookies and doesn't track you across other websites. It shows me totals, such as which pages are read, where visitors came from, and how many pages had a program run on them. Your quiz marks, flashcards and study streak stay in your own browser. If you comment on a blog post, your comment is stored publicly on GitHub. If you pick a language under "Read in your language", Google translates the page: its text goes to Google, and Google sets a cookie to remember the language. Nothing is sent to Google Translate until you pick one.
 
 ### Contact
 

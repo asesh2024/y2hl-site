@@ -38,6 +38,27 @@ env.globals["asset_version"] = hashlib.sha1(b"".join(
 
 pages_built = []
 
+# Words that stay in English when a reader translates a page. Translators read OOPS as "oh no!".
+ENGLISH_TERMS = re.compile(r"\b(?:java ?\d+|java oops?|java|oops?|jdk ?\d+|y2hl orbit|y2hl)\b", re.I)
+
+
+def keep_english(html):
+    """Mark code and course terms in rendered HTML so that page translators leave them alone."""
+    out, code = [], 0
+    for part in re.split(r"(<[^>]+>)", str(html)):
+        if re.match(r"</(pre|code)\b", part):
+            code -= 1
+        elif re.match(r"<(pre|code)\b", part):
+            code += 1
+            part = re.sub(r"^<(pre|code)", r'<\1 translate="no"', part)
+        elif not code and not part.startswith("<"):
+            part = ENGLISH_TERMS.sub(lambda m: f'<span translate="no">{m.group(0)}</span>', part)
+        out.append(part)
+    return "".join(out).replace("<strong>Run</strong>", '<strong translate="no">Run</strong>')   # the button's name
+
+
+env.filters["keep_english"] = keep_english
+
 
 def slugify(value, separator="-"):
     value = re.sub(r"[‐-―]", "-", value.lower())

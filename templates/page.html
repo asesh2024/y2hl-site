@@ -2,12 +2,14 @@
 {% block main %}
 <section class="page-head">
   <div class="wrap narrow">
-    <h1>{{ page.title }}</h1>
+    <h1>{% if page.translate %}{{ page.title | e | keep_english | safe }}{% else %}{{ page.title }}{% endif %}</h1>
   </div>
 </section>
 <article class="wrap narrow prose section">
+  {% if page.translate %}{% include "_translate.html" %}{% endif %}
+  {% set html = (body | keep_english) if page.translate else body %}
   {# A "<!-- books -->" line in the Markdown is replaced by the books from site.json. #}
-  {% set parts = body.split("<!-- books -->", 1) %}
+  {% set parts = html.split("<!-- books -->", 1) %}
   {{ parts[0] | safe }}
   {% if parts | length > 1 %}<h3 id="books">Books</h3>{% include "_books.html" %}{{ parts[1] | safe }}{% endif %}
 </article>

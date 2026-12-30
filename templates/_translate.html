@@ -1,0 +1,14 @@
+{# Language picker for pages with "translate: true" in their front matter. Google's in-page translator loads only after
+   a reader picks a language. Code, output and anything marked translate="no" stay as written. #}
+<div class="translate" translate="no" hidden>
+  <label for="translate-to"><span aria-hidden="true">🌐</span> Read in your language</label>
+  <select id="translate-to">
+    <option value="en">English</option>
+    {% for code, name, english in [("hi", "हिन्दी", "Hindi"), ("te", "తెలుగు", "Telugu"), ("or", "ଓଡ଼ିଆ", "Odia"), ("ta", "தமிழ்", "Tamil"), ("kn", "ಕನ್ನಡ", "Kannada"), ("ml", "മലയാളം", "Malayalam"), ("bn", "বাংলা", "Bengali"), ("mr", "मराठी", "Marathi"), ("gu", "ગુજરાતી", "Gujarati"), ("pa", "ਪੰਜਾਬੀ", "Punjabi"), ("ur", "اردو", "Urdu")] %}
+    <option value="{{ code }}">{{ name }} ({{ english }})</option>
+    {% endfor %}
+  </select>
+  <p class="translate-note" role="status"></p>
+  <div id="google-translate-host" hidden></div>
+</div>
+<script src="/static/js/translate.js?v={{ asset_version }}" defer></script>

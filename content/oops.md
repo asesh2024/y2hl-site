@@ -1,9 +1,10 @@
 ---
 title: "Java OOP notes: 4 pillars with one payment app"
 description: "Encapsulation, inheritance, polymorphism and abstraction in Java, explained with one small payment app: simple code, real output, common mistakes, 12 interview questions and a quiz."
+translate: true
 ---
 
-<p class="lead">You commented <strong>OOPS</strong>, so here are the notes. One small payment app, four pillars, and the questions interviewers ask about them. Press <strong>Run</strong> under any program to try it here, with nothing to install.</p>
+<p class="lead">You commented <strong translate="no">OOPS</strong>, so here are the notes. One small payment app, four pillars, and the questions interviewers ask about them. Press <strong>Run</strong> under any program to try it here, with nothing to install.</p>
 
 **Prefer to watch?** The 10-minute video is here: [Java OOP Interview: 4 Pillars](https://youtu.be/WIK-AeVdM9E) (in Hinglish).
 

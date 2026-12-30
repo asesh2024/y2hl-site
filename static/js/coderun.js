@@ -115,6 +115,7 @@
     var original = code.textContent.replace(/\n$/, "");
 
     var bar = el("div", "py-bar");
+    bar.setAttribute("translate", "no");   // translators turn Run into "run on foot"
     var run = button("py-btn py-run", "▶ Run");
     var stop = button("py-btn", "■ Stop");
     var edit = button("py-btn", "Edit");
@@ -145,6 +146,7 @@
 
     var output = el("pre", "py-output");
     output.hidden = true;
+    output.setAttribute("translate", "no");
     output.setAttribute("aria-label", "Program output");
     output.tabIndex = 0;
 
